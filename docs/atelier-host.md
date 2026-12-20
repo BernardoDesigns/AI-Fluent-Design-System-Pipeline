@@ -53,7 +53,7 @@
 
 ## Contradictions
 
-- radius scale | found: src/app/globals.css derives sm 6, md 8, lg 10, xl 14, 2xl 18 from --radius; src/styles/border-radius.css says sm 4, md 6, lg 8, xl 12, 2xl 16 | ruling: pending
+- radius scale | found: src/app/globals.css derives sm 6, md 8, lg 10, xl 14, 2xl 18 from --radius; src/styles/border-radius.css says sm 4, md 6, lg 8, xl 12, 2xl 16 | ruling: Figma's fixed list wins; globals.css imports border-radius.css and the multiplier is gone (Dec 20)
 - token source | found: src/app/globals.css is the only token file loaded (layout.tsx, .storybook/preview.tsx); the generated src/styles/*.css files are imported nowhere | ruling: generated files win; globals.css will import src/styles/ and drop its hand-typed values (Dec 20)
 - semantic colors defined twice | found: src/app/globals.css and src/styles/semantic-colors.css; --destructive-foreground exists only in the second | ruling: src/styles/semantic-colors.css owns them; globals.css copies get removed (Dec 20)
 - spacing names | found: src/styles/spacing.css has a named scale (3xs to 5xl) imported nowhere; components use Tailwind numeric steps, including 6px (gap-1.5) and 10px (px-2.5) that the named scale lacks | ruling: pending
