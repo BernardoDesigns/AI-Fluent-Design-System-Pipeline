@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 /* Semantic colors are owned by the file /sync generates from Figma. Never retype them here. */
 @import "../styles/semantic-colors.css";
+/* Radius is owned by the generated file too (ruling Dec 20: Figma's fixed list wins). */
+@import "../styles/border-radius.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -41,24 +43,15 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Not in Figma yet, so they stay here until the design map covers them.
-   --radius waits on the radius ruling in docs/atelier-host.md. */
+/* Not in Figma yet, so they stay here until the design map covers them. */
 :root {
   --chart-1: oklch(0.809 0.105 251.813);
   --chart-2: oklch(0.623 0.214 259.815);
   --chart-3: oklch(0.546 0.245 262.881);
   --chart-4: oklch(0.488 0.243 264.376);
   --chart-5: oklch(0.424 0.199 265.638);
-  --radius: 0.625rem;
 }
 
 .dark {
