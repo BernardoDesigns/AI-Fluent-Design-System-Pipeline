@@ -1,7 +1,7 @@
 {
   "$schema": "design-map-v1",
   "version": "1.0.0",
-  "lastSynced": "2026-11-16T17:48:44Z",
+  "lastSynced": "2026-12-20T17:35:00Z",
   "lastSyncDirection": "figma-to-code",
 
   "meta": {
@@ -41,9 +41,9 @@
           "resolvedType": "COLOR",
           "codeToken": "--foreground",
           "tailwindKey": "foreground",
-          "values": { "light": "#737373", "dark": "#FAFAFA" },
-          "aliasOf": "brand-neutrals/500",
-          "aliasTargets": { "light": { "id": "VariableID:1699:8", "name": "brand-neutrals/500", "chain": [ { "id": "VariableID:1699:8", "name": "brand-neutrals/500" }, { "id": "VariableID:6:106", "name": "neutral/500" } ] }, "dark": { "id": "VariableID:1699:3", "name": "brand-neutrals/50", "chain": [ { "id": "VariableID:1699:3", "name": "brand-neutrals/50" }, { "id": "VariableID:6:101", "name": "neutral/50" } ] } },
+          "values": { "light": "#0A0A0A", "dark": "#FAFAFA" },
+          "aliasOf": "brand-neutrals/950",
+          "aliasTargets": { "light": { "id": "VariableID:1699:13", "name": "brand-neutrals/950", "chain": [ { "id": "VariableID:1699:13", "name": "brand-neutrals/950" }, { "id": "VariableID:6:111", "name": "neutral/950" } ] }, "dark": { "id": "VariableID:1699:3", "name": "brand-neutrals/50", "chain": [ { "id": "VariableID:1699:3", "name": "brand-neutrals/50" }, { "id": "VariableID:6:101", "name": "neutral/50" } ] } },
           "description": "Default text color"
         },
         "general/primary": {
@@ -217,9 +217,9 @@
           "resolvedType": "COLOR",
           "codeToken": "--popover",
           "tailwindKey": "popover",
-          "values": { "light": "#000000", "dark": "#FFFFFF" },
-          "aliasOf": "black/alpha-100",
-          "aliasTargets": { "light": { "id": "VariableID:1699:11749", "name": "black/alpha-100", "chain": [ { "id": "VariableID:1699:11749", "name": "black/alpha-100" } ] }, "dark": { "id": "VariableID:1699:11752", "name": "white/alpha-100", "chain": [ { "id": "VariableID:1699:11752", "name": "white/alpha-100" } ] } },
+          "values": { "light": "#FFFFFF", "dark": "#171717" },
+          "aliasOf": "white/alpha-100",
+          "aliasTargets": { "light": { "id": "VariableID:1699:11752", "name": "white/alpha-100", "chain": [ { "id": "VariableID:1699:11752", "name": "white/alpha-100" } ] }, "dark": { "id": "VariableID:1699:12", "name": "brand-neutrals/900", "chain": [ { "id": "VariableID:1699:12", "name": "brand-neutrals/900" }, { "id": "VariableID:6:110", "name": "neutral/900" } ] } },
           "description": "Popover background"
         },
         "popover/popover-foreground": {
@@ -228,9 +228,9 @@
           "resolvedType": "COLOR",
           "codeToken": "--popover-foreground",
           "tailwindKey": "popover-foreground",
-          "values": { "light": "#FFFFFF", "dark": "#000000" },
-          "aliasOf": "white/alpha-100",
-          "aliasTargets": { "light": { "id": "VariableID:1699:11752", "name": "white/alpha-100", "chain": [ { "id": "VariableID:1699:11752", "name": "white/alpha-100" } ] }, "dark": { "id": "VariableID:1699:11749", "name": "black/alpha-100", "chain": [ { "id": "VariableID:1699:11749", "name": "black/alpha-100" } ] } },
+          "values": { "light": "#0A0A0A", "dark": "#FFFFFF" },
+          "aliasOf": "brand-neutrals/950",
+          "aliasTargets": { "light": { "id": "VariableID:1699:13", "name": "brand-neutrals/950", "chain": [ { "id": "VariableID:1699:13", "name": "brand-neutrals/950" }, { "id": "VariableID:6:111", "name": "neutral/950" } ] }, "dark": { "id": "VariableID:1699:11752", "name": "white/alpha-100", "chain": [ { "id": "VariableID:1699:11752", "name": "white/alpha-100" } ] } },
           "description": "Text on popover backgrounds"
         },
         "sidebar/sidebar": {
@@ -2200,6 +2200,14 @@
       "tokensChanged": ["general/primary", "general/destructive"],
       "componentsChanged": [],
       "notes": "File guard passed: live file oodzXY4lwyWIu5qK05VTP7. Matched on figmaVariableId across 4 mapped collections (149 variables, no truncation, no multi-mode chain hops, no unresolved aliases). Value changes: primary light #EA580C>#171717, dark #FED7AA>#E5E5E5; destructive light #C026D3>#DC2626, dark #F0ABFC>#F87171. Binding changes: primary light orange/600>brand-neutrals/900, dark orange/200>brand-neutrals/200; destructive light fuchsia/600>red/600, dark fuchsia/300>red/400. Restores shadcn defaults for both demo tokens. figmaName renames: 0. NEW: 0. MISSING: 0."
+    },
+    {
+      "timestamp": "2026-12-20T17:35:00Z",
+      "direction": "figma-to-code",
+      "action": "native-sync",
+      "tokensChanged": ["general/foreground", "popover/popover", "popover/popover-foreground"],
+      "componentsChanged": [],
+      "notes": "File guard passed: live file oodzXY4lwyWIu5qK05VTP7. Matched on figmaVariableId across 4 mapped collections (149 variables, no truncation, no multi-mode chain hops, no unresolved aliases). Value changes: foreground light #737373>#0A0A0A; popover light #000000>#FFFFFF, dark #FFFFFF>#171717; popover-foreground light #FFFFFF>#0A0A0A, dark #000000>#FFFFFF. Binding changes: foreground light brand-neutrals/500>brand-neutrals/950; popover light black/alpha-100>white/alpha-100, dark white/alpha-100>brand-neutrals/900; popover-foreground light white/alpha-100>brand-neutrals/950, dark black/alpha-100>white/alpha-100. Dark foreground unchanged. Updated src/styles/semantic-colors.css. figmaName renames: 0. NEW: 0. MISSING: 0."
     }
   ]
 }

@@ -6,7 +6,7 @@
 :root {
   /* General */
   --background: #FFFFFF;             /* Default page background */
-  --foreground: #737373;             /* Default text color */
+  --foreground: #0A0A0A;             /* Default text color */
   --primary: #171717;                /* Primary action color */
   --primary-foreground: #FAFAFA;     /* Text on primary backgrounds */
   --secondary: #F5F5F5;              /* Secondary action color */
@@ -28,8 +28,8 @@
   --card-foreground: #0A0A0A;        /* Text on card backgrounds */
 
   /* Popover */
-  --popover: #000000;                /* Popover background */
-  --popover-foreground: #FFFFFF;     /* Text on popover backgrounds */
+  --popover: #FFFFFF;                /* Popover background */
+  --popover-foreground: #0A0A0A;     /* Text on popover backgrounds */
 
   /* Sidebar */
   --sidebar: #FAFAFA;                /* Sidebar background */
@@ -70,8 +70,8 @@
   --card-foreground: #FFFFFF;        /* Text on card backgrounds */
 
   /* Popover */
-  --popover: #FFFFFF;                /* Popover background */
-  --popover-foreground: #000000;     /* Text on popover backgrounds */
+  --popover: #171717;                /* Popover background */
+  --popover-foreground: #FFFFFF;     /* Text on popover backgrounds */
 
   /* Sidebar */
   --sidebar: #0A0A0A;                /* Sidebar background */
