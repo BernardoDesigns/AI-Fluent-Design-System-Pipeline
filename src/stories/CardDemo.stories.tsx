@@ -112,7 +112,7 @@ export const AllSizes: Story = {
         <Card key={size} size={size} className="w-80">
           <CardHeader>
             <CardTitle>{size === "default" ? "Default" : "Small"} Card</CardTitle>
-            <CardDescription className="font-serif">size="{size}"</CardDescription>
+            <CardDescription className="font-serif">size=&quot;{size}&quot;</CardDescription>
           </CardHeader>
           <CardContent>
             <p className="font-serif text-muted-foreground">Card body content.</p>
