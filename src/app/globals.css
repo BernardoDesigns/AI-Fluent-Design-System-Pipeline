@@ -5,6 +5,8 @@
 @import "../styles/semantic-colors.css";
 /* Radius is owned by the generated file too (ruling Dec 20: Figma's fixed list wins). */
 @import "../styles/border-radius.css";
+/* Spacing structure tokens come from the generated file as well (ruling Dec 20: structure names, H3). */
+@import "../styles/spacing.css";
 
 @custom-variant dark (&:is(.dark *));
 

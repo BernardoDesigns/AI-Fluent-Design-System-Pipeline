@@ -12,4 +12,56 @@
   --spacing-3xl: 40px;  /* 3x extra large spacing */
   --spacing-4xl: 48px;  /* 4x extra large spacing */
   --spacing-5xl: 64px;  /* 5x extra large spacing */
+
+  /* Control */
+  --spacing-control-inset-x-xs: 8px;   /* Inline padding of mini controls */
+  --spacing-control-inset-x-sm: 12px;  /* Inline padding of small controls */
+  --spacing-control-inset-x: 16px;     /* Inline padding of default-size controls */
+  --spacing-control-inset-x-lg: 24px;  /* Inline padding of large controls */
+  --spacing-control-inset-x-xl: 32px;  /* Inline padding of extra large controls */
+  --spacing-control-inset-y-xs: 3px;   /* Block padding of mini controls */
+  --spacing-control-inset-y-sm: 6px;   /* Block padding of small controls */
+  --spacing-control-inset-y: 8px;      /* Block padding of default-size controls */
+  --spacing-control-inset-y-lg: 10px;  /* Block padding of large controls */
+  --spacing-control-inset-y-xl: 12px;  /* Block padding of extra large controls */
+
+  /* Input */
+  --spacing-input-inset-x-xs: 6px;     /* Inline padding of mini inputs */
+  --spacing-input-inset-x-sm: 8px;     /* Inline padding of small inputs */
+  --spacing-input-inset-x: 12px;       /* Inline padding of default-size inputs */
+  --spacing-input-inset-x-lg: 16px;    /* Inline padding of large inputs */
+  --spacing-input-inset-y-xs: 4px;     /* Block padding of mini inputs */
+  --spacing-input-inset-y-sm: 5.5px;   /* Block padding of small inputs, half pixel for the 1px border */
+  --spacing-input-inset-y: 7.5px;      /* Block padding of default-size inputs, half pixel for the 1px border */
+  --spacing-input-inset-y-lg: 9.5px;   /* Block padding of large inputs, half pixel for the 1px border */
+
+  /* Inline */
+  --spacing-inline-icon-gap-xs: 4px;   /* Gap between an icon and its text in mini inputs */
+  --spacing-inline-icon-gap-sm: 6px;   /* Gap between an icon and its text in small and mini sizes */
+  --spacing-inline-icon-gap: 8px;      /* Gap between an icon and its text */
+  --spacing-inline-icon-gap-lg: 12px;  /* Gap between an icon and its text in large inputs */
+
+  /* Field */
+  --spacing-field-label-gap: 4px;      /* Gap between a label and its control */
+  --spacing-field-help-gap: 4px;       /* Gap between a control and its help or error text */
+
+  /* Surface */
+  --spacing-surface-inset: 24px;          /* Padding inside cards and dialogs */
+  --spacing-surface-inset-compact: 12px;  /* Padding inside compact cards */
+  --spacing-surface-section-gap: 16px;    /* Gap between sections of a card or dialog */
+
+  /* Row */
+  --spacing-row-inset-x: 16px;         /* Inline padding of list rows and items */
+  --spacing-row-inset-y: 16px;         /* Block padding of list rows and items */
+  --spacing-row-inset-y-sm: 12px;      /* Block padding of small list rows */
+  --spacing-row-gap: 16px;             /* Gap between parts of a list row */
+  --spacing-row-gap-sm: 8px;           /* Gap between parts of a small list row */
+
+  /* Menu */
+  --spacing-menu-item-inset-x: 6px;    /* Inline padding of a menu or select item */
+  --spacing-menu-item-inset-y: 4px;    /* Block padding of a menu or select item */
+
+  /* Chip */
+  --spacing-chip-inset-x: 8px;         /* Inline padding of badges and chips */
+  --spacing-chip-inset-y: 2px;         /* Block padding of badges and chips */
 }
