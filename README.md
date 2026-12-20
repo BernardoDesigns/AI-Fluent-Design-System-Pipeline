@@ -80,7 +80,7 @@ Project-scoped Claude Code commands live in `.claude/commands/`, so anyone who c
 | `src/styles/` | Generated token CSS (colors, typography, spacing, radius) |
 | `src/components/ui/` | shadcn/ui components that consume the tokens |
 | `src/stories/` | Storybook stories for every component |
-| `sync.sh` | Restarts the local dev server with a clean build cache. Runs in the current tab, so Ctrl+C stops it |
+| `sync.sh` | Restarts the local dev server with a clean build cache. Runs in the current tab, so Ctrl+C stops it. Port 3000 by default, `PORT=3001 ./sync.sh` for another; it only stops a server started from this repo |
 
 ## What the pipeline found
 
