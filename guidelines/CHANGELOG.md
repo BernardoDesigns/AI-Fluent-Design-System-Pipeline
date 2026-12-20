@@ -2,7 +2,14 @@
 
 One entry per parent publish: version, what changed, why. How to pick the version is in [governance/releases.md](governance/releases.md).
 
-## Unreleased (rolls into 1.0.0)
+## Unreleased
+
+Nothing yet.
+
+## 1.0.0 (2026-12-20)
+
+First versioned parent. Tagged `v1.0.0`. Major by the table (one rename, two removals), and no child or code used the old names. Impact report: run on Dec 20, clean.
+
 
 - Added 15 structure spacing variables to the parent (control, inline, field, surface, row, menu, chip), then size steps for control, inline, row and input, for 36 in total. Why: H3 structure-first naming, so children inherit named spaces instead of raw steps. Code: PR 27.
 - Added 5 structure radius variables (control, control-xs, surface, menu-item, pill). Why: same H3 pass. Code: PRs 22 and 27.
@@ -10,6 +17,6 @@ One entry per parent publish: version, what changed, why. How to pick the versio
 - Removed the unused hacks `8p5` and `15p5`. Why: no bindings, off scale.
 - Rebound every button, card, dialog, field, item and input component to structure tokens. Dialog radius 10 to 8 and padding 16 to 24. Why: Figma wins rulings, Dec 20.
 - Foreground light now points at `brand-neutrals/950`, and popover points at the card surface in both modes. Why: both were mapping slips. Code: PR 20.
-- Menu item padding retuned to Figma (ruling Dec 20, Figma wins): `menu/item-inset-x` 6 to 8, `menu/item-inset-y` 4 to 5.5. Added `menu/item-inset-x-lg` (12) and `menu/item-inset-y-lg` (7.5). Bound 24 Menu Item and 4 Select Menu Group Label components, which also drops their `hacks to fit scale` 5p5 and 7p5 bindings. Code: select.tsx items and labels move from 6 by 4 to 8 by 5.5.
+- Menu item padding retuned to Figma (ruling Dec 20, Figma wins): `menu/item-inset-x` 6 to 8, `menu/item-inset-y` 4 to 5.5. Added `menu/item-inset-x-lg` (12) and `menu/item-inset-y-lg` (7.5). Bound 24 Menu Item and 4 Select Menu Group Label components, which also drops their `hacks to fit scale` 5p5 and 7p5 bindings. Code: select.tsx items and labels move from 6 by 4 to 8 by 5.5 (PR 34), tokens synced in PR 35.
 - Bound Badge padding to `chip/inset-x` and `chip/inset-y` (20 badges), round badges to radius `pill`, and Menu Item corners to radius `menu-item`. Same pixel values.
 - Rebound Tooltip from `popover/*` to `general/foreground` (surface and arrow) and `general/background` (text), the same pairing shadcn uses. Why: Tooltip was the only user of popover, so mapping popover to the card surface turned tooltips white on white. Found by the first impact report.

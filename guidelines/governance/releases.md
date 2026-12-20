@@ -28,8 +28,9 @@ Let the kind of change decide the number. Do not pick it by feel.
 2. Save a Figma version named `parent <version>`.
 3. Publish the library in Figma. Bernardo does this step (see [agent-permissions.md](agent-permissions.md)).
 4. Run `/sync` so code catches up, and link its PR in the changelog entry.
+5. Tag the merge commit on `main` as `v<version>` (for example `v1.0.1`), so the repo and the Figma version line up.
 
 ## Where we start
 
-- The first versioned publish is `1.0.0`: the publish right before the product child is forked. Everything before it is pre-release and is listed under Unreleased.
+- `1.0.0` was cut on Dec 20, 2026 at Bernardo's call, ahead of the child fork, and tagged `v1.0.0`. Everything before it is in that entry.
 - After `1.0.0`, every publish follows the table above.
