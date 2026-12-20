@@ -11,4 +11,11 @@
   --radius-2xl: 16px;     /* 2x extra large rounding */
   --radius-3xl: 24px;     /* 3x extra large rounding */
   --radius-full: 9999px;  /* Full pill rounding */
+
+  /* Structure */
+  --radius-control-xs: 4px;  /* Corners of mini inputs */
+  --radius-control: 8px;     /* Corners of buttons, inputs and select triggers */
+  --radius-surface: 8px;     /* Corners of cards, dialogs and popovers */
+  --radius-menu-item: 6px;   /* Corners of menu and select items */
+  --radius-pill: 9999px;     /* Fully round: badges, avatars, switches */
 }
