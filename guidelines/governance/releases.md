@@ -19,7 +19,7 @@ Let the kind of change decide the number. Do not pick it by feel.
 ## Before you publish
 
 1. Write the changelog line in [CHANGELOG.md](../CHANGELOG.md) under Unreleased.
-2. Run `/project:status impact`. It lists every component and code file that uses each changed token, every child override that touches it, and the bump it implies. Paste the result into the PR or Figma comment.
+2. Run `/status impact`. It lists every component and code file that uses each changed token, every child override that touches it, and the bump it implies. Paste the result into the PR or Figma comment.
 3. For a major bump, list what each child has to do (re-point an override, rename a reference) before the publish goes out.
 
 ## Publish

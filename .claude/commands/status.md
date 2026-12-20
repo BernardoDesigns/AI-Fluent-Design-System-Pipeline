@@ -13,13 +13,13 @@ Run these checks in order and report results as a simple pass/fail table:
 4. **Node modules**: Check that `node_modules/` exists in the repo root. Pass = directory exists.
 5. **design-map.json**: Check that `design-map.json` exists in the repo root. Pass = file exists.
 
-If the Figma connection check fails: if the tool is missing or errors, tell me to reconnect the Figma MCP with `/mcp` (server `plugin:figma:figma`); if it returned the wrong file key, tell me which key came back. Then re-run `/project:status`.
+If the Figma connection check fails: if the tool is missing or errors, tell me to reconnect the Figma MCP with `/mcp` (server `plugin:figma:figma`); if it returned the wrong file key, tell me which key came back. Then re-run `/status`.
 
 If everything passes, say "All clear, ready to sync."
 
 ## Impact report (before a parent publish)
 
-Run this part only when I pass `impact` as an argument (`/project:status impact`, optionally followed by Figma variable names such as `surface/inset control/inset-x`). It is the impact report that `guidelines/governance/releases.md` asks for. Read only: no writes to Figma, the repo or design-map.json.
+Run this part only when I pass `impact` as an argument (`/status impact`, optionally followed by Figma variable names such as `surface/inset control/inset-x`). It is the impact report that `guidelines/governance/releases.md` asks for. Read only: no writes to Figma, the repo or design-map.json.
 
 1. **Which tokens**: use the variable names I passed. If I passed none, use the names in the `## Unreleased` section of `guidelines/CHANGELOG.md`. If that is empty too, say so and stop.
 2. **Figma uses**: one READ-ONLY `use_figma` call per page of `oodzXY4lwyWIu5qK05VTP7` (pages in parallel, one page switch per call). For each token, count the nodes whose `boundVariables` point at it, grouped by the component or top-level frame they sit in. Return counts and names only, never full node dumps.

@@ -37,7 +37,7 @@ After completing all steps, say: "Reset complete. You're on main with a clean sl
 | 8 | Permissions | `grep -n figma-console .claude/settings.local.json ~/.claude/settings.json 2>/dev/null` | No output |
 | 9 | Figma plugin | Ask me: Figma Desktop > Plugins > Development > Manage plugins in development | "Figma Desktop Bridge" not listed |
 | 10 | Figma PAT | Ask me: figma.com > Settings > Security > Personal access tokens | Token created for figma-console-mcp is revoked |
-| 11 | Native MCP | Run `/project:status` | Figma connection passes (file-key guard returns `oodzXY4lwyWIu5qK05VTP7`) |
+| 11 | Native MCP | Run `/status` | Figma connection passes (file-key guard returns `oodzXY4lwyWIu5qK05VTP7`) |
 
 If every row passes: "Bridge teardown verified. Native MCP only." Stop there.
 

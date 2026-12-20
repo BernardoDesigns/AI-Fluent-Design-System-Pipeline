@@ -42,7 +42,7 @@ Tokens are half the system. When Claude Code builds or changes UI, it checks the
 - `CLAUDE.md` tells the agent to call `docs-list` and `docs-show` before building, never to guess props, and to end every prototype with a list of which system components it used and anything it had to invent.
 - Storybook's starter example stories are tagged `!manifest`, so the agent can't mistake them for real components.
 
-Launch order matters: MCP servers connect when a Claude Code session starts, so start Storybook first. If it comes up later, reconnect with `/mcp`. `/project:demo-prep` checks this.
+Launch order matters: MCP servers connect when a Claude Code session starts, so start Storybook first. If it comes up later, reconnect with `/mcp`. `/demo-prep` checks this.
 
 ## What's in the map today
 
@@ -61,12 +61,12 @@ Project-scoped Claude Code commands live in `.claude/commands/`, so anyone who c
 
 | Command | What it does |
 |---|---|
-| `/project:status` | Pre-flight check: Figma connection, file guard, git state, dependencies |
-| `/project:sync` | Full Figma → code sync over the native Figma MCP |
-| `/project:map` | Quick summary of everything in `design-map.json` |
-| `/project:demo-prep` | Checklist that verifies every piece is ready for a live demo, including the Storybook MCP connection |
-| `/project:reset` | Emergency reset to a clean `main` with caches cleared |
-| `/project:sync-legacy` | Retired. Kept for reference only |
+| `/status` | Pre-flight check: Figma connection, file guard, git state, dependencies |
+| `/sync` | Full Figma → code sync over the native Figma MCP |
+| `/map` | Quick summary of everything in `design-map.json` |
+| `/demo-prep` | Checklist that verifies every piece is ready for a live demo, including the Storybook MCP connection |
+| `/reset` | Emergency reset to a clean `main` with caches cleared |
+| `/sync-legacy` | Retired. Kept for reference only |
 
 ## Key files
 
