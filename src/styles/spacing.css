@@ -24,6 +24,12 @@
   --spacing-control-inset-y: 8px;      /* Block padding of default-size controls */
   --spacing-control-inset-y-lg: 10px;  /* Block padding of large controls */
   --spacing-control-inset-y-xl: 12px;  /* Block padding of extra large controls */
+  --spacing-control-inset-x-tight-sm: 6px;   /* Tight inline padding of small controls (toggles) */
+  --spacing-control-inset-x-tight: 10px;     /* Tight inline padding of default-size controls (toggles) */
+  --spacing-control-inset-x-tight-lg: 14px;  /* Tight inline padding of large controls (toggles) */
+  --spacing-control-icon-inset-xs: 6px;      /* Padding of mini square icon buttons */
+  --spacing-control-icon-inset-sm: 7px;      /* Padding of small square icon buttons */
+  --spacing-control-icon-inset: 10px;        /* Padding of default-size square icon buttons */
 
   /* Input */
   --spacing-input-inset-x-xs: 6px;     /* Inline padding of mini inputs */
@@ -54,6 +60,8 @@
   --spacing-row-inset-x: 16px;         /* Inline padding of list rows and items */
   --spacing-row-inset-y: 16px;         /* Block padding of list rows and items */
   --spacing-row-inset-y-sm: 12px;      /* Block padding of small list rows */
+  --spacing-row-inset-y-xs: 10px;      /* Block padding of extra small rows (data table) */
+  --spacing-row-inset-y-2xs: 7.5px;    /* Block padding of the smallest rows (data table) */
   --spacing-row-gap: 16px;             /* Gap between parts of a list row */
   --spacing-row-gap-sm: 8px;           /* Gap between parts of a small list row */
 
