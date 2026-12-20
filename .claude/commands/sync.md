@@ -1,6 +1,6 @@
 ---
 description: Full Figma-to-code token sync over the native Figma MCP. Matches on variable ID, diffs alias bindings, surfaces new variables. Creates branch, commits, pushes and opens the PR.
-allowed-tools: Bash(git:*), Bash(gh:*), Bash(.github/atelier/pr-paperwork.sh:*), Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__use_figma
+allowed-tools: Bash(git:*), Bash(gh:*), Bash(bash .github/atelier/pr-paperwork.sh:*), Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__use_figma
 ---
 
 # Design System Sync (native MCP)
@@ -176,9 +176,9 @@ Commit all changes to this branch and push to origin.
    - Could not test: none, the Vercel preview shows the change.
    ```
 
-   If NEW or MISSING entries need my call, list each under `## Owed` as `- <what> Owner: Bernardo, quick fix lane.` instead of `none`.
+   If NEW or MISSING entries need my call, list each under `## Owed` as `- <what> Owner: Bernardo, this lane.` instead of `none`.
 
-2. Check it: `.github/atelier/pr-paperwork.sh "$TMPDIR/sync-pr-body.md"` must print `paperwork: ok`. Fix the body until it does.
+2. Check it: `bash .github/atelier/pr-paperwork.sh "$TMPDIR/sync-pr-body.md"` must print `paperwork: ok`. Fix the body until it does.
 
 3. Open it as a draft: `gh pr create --draft --base main --head <branch> --title "Token sync: <short summary of what changed>" --body-file "$TMPDIR/sync-pr-body.md"`, then `gh pr edit <number> --add-assignee BernardoDesigns`.
 
