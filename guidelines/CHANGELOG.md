@@ -4,7 +4,12 @@ One entry per parent publish: version, what changed, why. How to pick the versio
 
 ## Unreleased
 
-Nothing yet.
+Major by the table, because 9 variables were removed. Nothing in code or any child used them (they were never written to CSS), so no one has to re-point anything.
+
+- Removed all 9 `hacks to fit scale` spacing variables (3, 5p5, 6, 7, 7p5, 9, 9p5, 10, 14). Why: components must bind to structure tokens, never raw steps, and every binding has moved. Map and counts: `article-vetting/2026-12-20-hacks-migration.md` in the project files.
+- Added 8 structure spacing variables so nothing had to change size: `control/inset-x-tight-sm` 6, `control/inset-x-tight` 10, `control/inset-x-tight-lg` 14 (Toggle), `control/icon-inset-xs` 6, `control/icon-inset-sm` 7, `control/icon-inset` 10 (square icon buttons), `row/inset-y-xs` 10 and `row/inset-y-2xs` 7.5 (Data Table). Why: Figma wins, keep every pixel (ruling Dec 20). Code: needs a token sync.
+- Rebound about 2,600 component bindings across Toggle, Button Group, Icon Button, Loading Button, Link Button, Select, Input File, Input OTP, Data Table, Tooltip, Breadcrumb, Command and the rich Checkbox, Radio and Switch groups. Same values, except 12 Toggle Icon Button Small paddings that were 9 next to 84 siblings at 7; those are now 7.
+- Alert's sample buttons had a local 7.5 padding override; they now follow the Button component (8). Command's group labels follow `menu/item-inset-y-lg` (same 7.5).
 
 ## 1.0.0 (2026-12-20)
 
