@@ -17,7 +17,7 @@ Bind every component to a semantic or structure token. A component bound to a pr
 - Every semantic and structure token lives in the parent collection. Figma's extended (child) collections can only override values. They cannot add variables or modes, rename, or change descriptions or scopes.
 - A token you skip now has to be added to the parent later, and a rename ripples into every child. Name carefully before the parent locks.
 - For color variables, color and opacity count as one override. Do not override only the opacity in a child; later parent color changes will stop reaching it.
-- TODO: Component tokens (for example `button/background`): in the parent, in the component library only, or skipped? The Dec 7 lean was "skip for now, add to the parent only where a child needs the knob". Is that the ruling?
+- No component tokens (for example `button/background`) for now. Add one to the parent only when a child asks for that knob, as a minor release. Adding a variable never breaks a child; renaming or removing one does, so do not guess knobs ahead of need (ruling Dec 20).
 
 ## Naming structure tokens
 
@@ -43,7 +43,18 @@ Structures in use today (Dec 20):
 | pill | fully round corners (radius only) |
 
 - TODO: Components still use Tailwind numeric classes (`px-4`, `h-9`) that match these tokens by value. Should components switch to the tokens (for example `px-(--spacing-control-inset-x)`), and when?
-- Do not use the `hacks to fit scale` spacing variables in new work. Nine are left in Figma and get migrated page by page.
+- The `hacks to fit scale` group is gone (all 9 removed Dec 20). If a value has no token, raise it with Bernardo; do not bind to the absolute scale.
+
+## Fonts
+
+- Body text, labels and controls use `font-family-body`, which points to the serif (Source Serif 4). Only the heading 1 to 4 text styles and caption use the sans (`font-family-headings`, SF Pro Rounded). Component titles, such as Card titles, are serif in Figma, so they stay serif in code. Code sets the serif on `html` and uses `font-sans` only where Figma uses a heading or caption style (ruling Dec 20: serif body, as Figma has it).
+- Never set a font family by hand in a component. Point at the font variables.
+- SF Pro Rounded is an Apple system font: Apple devices show it, others fall back to the system sans, and it cannot be embedded on the web. Whether to swap it for a web licensed sans is still open.
+
+## Chart colors
+
+- Chart colors live in the parent collection `chart colors` (modes `shadcn` and `shadcn-dark`). Code takes `categorical/chart 1` to `chart 5` as `--chart-1` to `--chart-5` from the generated file. Never retype them in `globals.css` (ruling Dec 20: Figma's set wins).
+- The `sentiment/*` and `shades/*` chart variables are mapped but not in code yet.
 
 ## Adding a token: the gate
 

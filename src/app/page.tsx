@@ -25,7 +25,7 @@ import { Separator } from "@/components/ui/separator";
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-4 text-lg font-semibold tracking-tight">{title}</h2>
+      <h2 className="mb-4 font-sans text-lg font-semibold tracking-tight">{title}</h2>
       <div className="rounded-xl border bg-card p-6">{children}</div>
     </section>
   );
@@ -48,7 +48,7 @@ export default function Home() {
       <header className="border-b">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-8">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">
+            <h1 className="font-sans text-2xl font-bold tracking-tight">
               Bernardo Designs System
             </h1>
             <p className="mt-1 text-sm text-muted-foreground font-serif">
