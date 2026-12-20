@@ -7,6 +7,8 @@
 @import "../styles/border-radius.css";
 /* Spacing structure tokens come from the generated file as well (ruling Dec 20: structure names, H3). */
 @import "../styles/spacing.css";
+/* Chart colors come from Figma's chart colors collection (ruling Dec 20: Figma's set wins). */
+@import "../styles/chart-colors.css";
 /* Font families come from the generated typography file (ruling Dec 20: serif body, sans headings, as Figma has it). */
 @import "../styles/typography.css";
 
@@ -47,23 +49,6 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-}
-
-/* Not in Figma yet, so they stay here until the design map covers them. */
-:root {
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-}
-
-.dark {
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
 }
 
 @layer base {

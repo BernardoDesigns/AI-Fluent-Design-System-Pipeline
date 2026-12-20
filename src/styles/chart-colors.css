@@ -1,0 +1,23 @@
+/* Chart color tokens — generated from design-map.json */
+
+/* -------------------------
+   Light mode (Figma mode: shadcn)
+   ------------------------- */
+:root {
+  --chart-1: #F54A00; /* Chart series 1 */
+  --chart-2: #009689; /* Chart series 2 */
+  --chart-3: #104E64; /* Chart series 3 */
+  --chart-4: #FFB900; /* Chart series 4 */
+  --chart-5: #FE9A00; /* Chart series 5 */
+}
+
+/* -------------------------
+   Dark mode (Figma mode: shadcn-dark)
+   ------------------------- */
+.dark {
+  --chart-1: #1447E6; /* Chart series 1 */
+  --chart-2: #00BC7D; /* Chart series 2 */
+  --chart-3: #FD9A00; /* Chart series 3 */
+  --chart-4: #AD46FF; /* Chart series 4 */
+  --chart-5: #FF2056; /* Chart series 5 */
+}

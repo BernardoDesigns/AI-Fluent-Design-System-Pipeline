@@ -12,6 +12,11 @@
   --spacing-3xl: 40px;  /* 3x extra large spacing */
   --spacing-4xl: 48px;  /* 4x extra large spacing */
   --spacing-5xl: 64px;  /* 5x extra large spacing */
+  --spacing-6xl: 80px;  /* 6x extra large spacing */
+  --spacing-7xl: 96px;  /* 7x extra large spacing */
+  --spacing-8xl: 112px; /* 8x extra large spacing */
+  --spacing-9xl: 128px; /* 9x extra large spacing */
+  --spacing-10xl: 144px; /* 10x extra large spacing */
 
   /* Control */
   --spacing-control-inset-x-xs: 8px;   /* Inline padding of mini controls */
