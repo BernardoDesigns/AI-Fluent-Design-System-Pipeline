@@ -58,6 +58,11 @@ export const Link: Story = {
 
 // ─── Sizes ───────────────────────────────────────────────────────────────────
 
+export const SizeXs: Story = {
+  name: "Size / Mini",
+  args: { size: "xs" },
+};
+
 export const SizeDefault: Story = {
   name: "Size / Default",
   args: { size: "default" },
@@ -71,6 +76,11 @@ export const SizeSm: Story = {
 export const SizeLg: Story = {
   name: "Size / Large",
   args: { size: "lg" },
+};
+
+export const SizeXl: Story = {
+  name: "Size / Extra Large",
+  args: { size: "xl" },
 };
 
 export const SizeIcon: Story = {
@@ -105,9 +115,11 @@ export const AllSizes: Story = {
   name: "All Sizes",
   render: (args) => (
     <div className="flex flex-wrap items-end gap-3">
+      <Button {...args} size="xs">Mini</Button>
       <Button {...args} size="sm">Small</Button>
       <Button {...args} size="default">Default</Button>
       <Button {...args} size="lg">Large</Button>
+      <Button {...args} size="xl">Extra Large</Button>
       <Button {...args} size="icon" aria-label="Search"><Search /></Button>
     </div>
   ),
