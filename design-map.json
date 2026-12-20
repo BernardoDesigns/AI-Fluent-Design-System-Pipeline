@@ -1,7 +1,7 @@
 {
   "$schema": "design-map-v1",
   "version": "1.0.0",
-  "lastSynced": "2026-12-20T20:47:05Z",
+  "lastSynced": "2026-12-20T21:50:00Z",
   "lastSyncDirection": "figma-to-code",
 
   "meta": {
@@ -791,66 +791,61 @@
           "figmaVariableId": "VariableID:1797:2974",
           "figmaName": "6xl",
           "resolvedType": "FLOAT",
-          "codeToken": null,
-          "tailwindKey": null,
+          "codeToken": "--spacing-6xl",
+          "tailwindKey": "spacing.20",
           "values": { "default": 80 },
           "unit": "px",
           "aliasOf": "20",
           "aliasTargets": { "default": { "id": "VariableID:1070:22", "name": "20", "chain": [ { "id": "VariableID:1070:22", "name": "20" } ] } },
-          "description": null,
-          "status": "new-unreviewed"
+          "description": "6x extra large spacing"
         },
         "spacing/7xl": {
           "figmaVariableId": "VariableID:1797:2975",
           "figmaName": "7xl",
           "resolvedType": "FLOAT",
-          "codeToken": null,
-          "tailwindKey": null,
+          "codeToken": "--spacing-7xl",
+          "tailwindKey": "spacing.24",
           "values": { "default": 96 },
           "unit": "px",
           "aliasOf": "24",
           "aliasTargets": { "default": { "id": "VariableID:1070:23", "name": "24", "chain": [ { "id": "VariableID:1070:23", "name": "24" } ] } },
-          "description": null,
-          "status": "new-unreviewed"
+          "description": "7x extra large spacing"
         },
         "spacing/8xl": {
           "figmaVariableId": "VariableID:1797:2976",
           "figmaName": "8xl",
           "resolvedType": "FLOAT",
-          "codeToken": null,
-          "tailwindKey": null,
+          "codeToken": "--spacing-8xl",
+          "tailwindKey": "spacing.28",
           "values": { "default": 112 },
           "unit": "px",
           "aliasOf": "28",
           "aliasTargets": { "default": { "id": "VariableID:1070:24", "name": "28", "chain": [ { "id": "VariableID:1070:24", "name": "28" } ] } },
-          "description": null,
-          "status": "new-unreviewed"
+          "description": "8x extra large spacing"
         },
         "spacing/9xl": {
           "figmaVariableId": "VariableID:1797:2977",
           "figmaName": "9xl",
           "resolvedType": "FLOAT",
-          "codeToken": null,
-          "tailwindKey": null,
+          "codeToken": "--spacing-9xl",
+          "tailwindKey": "spacing.32",
           "values": { "default": 128 },
           "unit": "px",
           "aliasOf": "32",
           "aliasTargets": { "default": { "id": "VariableID:1070:25", "name": "32", "chain": [ { "id": "VariableID:1070:25", "name": "32" } ] } },
-          "description": null,
-          "status": "new-unreviewed"
+          "description": "9x extra large spacing"
         },
         "spacing/10xl": {
           "figmaVariableId": "VariableID:1797:2978",
           "figmaName": "10xl",
           "resolvedType": "FLOAT",
-          "codeToken": null,
-          "tailwindKey": null,
+          "codeToken": "--spacing-10xl",
+          "tailwindKey": "spacing.36",
           "values": { "default": 144 },
           "unit": "px",
           "aliasOf": "36",
           "aliasTargets": { "default": { "id": "VariableID:1070:26", "name": "36", "chain": [ { "id": "VariableID:1070:26", "name": "36" } ] } },
-          "description": null,
-          "status": "new-unreviewed"
+          "description": "10x extra large spacing"
         },
         "spacing/control/inset-x-tight-sm": {
           "figmaVariableId": "VariableID:4200:2",
@@ -2304,6 +2299,143 @@
           "description": "Caption font weight"
         }
       }
+    },
+    "chart-colors": {
+      "figmaCollectionId": "VariableCollectionId:1098:2",
+      "figmaCollectionName": "chart colors",
+      "modes": {
+        "light": { "figmaModeId": "1098:0", "cssSelector": ":root" },
+        "dark": { "figmaModeId": "1098:1", "cssSelector": ".dark" }
+      },
+      "tokens": {
+        "chart/categorical/chart-1": {
+          "figmaVariableId": "VariableID:1098:3",
+          "figmaName": "categorical/chart 1",
+          "resolvedType": "COLOR",
+          "codeToken": "--chart-1",
+          "tailwindKey": "chart-1",
+          "values": { "light": "#F54A00", "dark": "#1447E6" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": "Chart series 1"
+        },
+        "chart/categorical/chart-2": {
+          "figmaVariableId": "VariableID:1098:4",
+          "figmaName": "categorical/chart 2",
+          "resolvedType": "COLOR",
+          "codeToken": "--chart-2",
+          "tailwindKey": "chart-2",
+          "values": { "light": "#009689", "dark": "#00BC7D" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": "Chart series 2"
+        },
+        "chart/categorical/chart-3": {
+          "figmaVariableId": "VariableID:1098:5",
+          "figmaName": "categorical/chart 3",
+          "resolvedType": "COLOR",
+          "codeToken": "--chart-3",
+          "tailwindKey": "chart-3",
+          "values": { "light": "#104E64", "dark": "#FD9A00" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": "Chart series 3"
+        },
+        "chart/categorical/chart-4": {
+          "figmaVariableId": "VariableID:1098:6",
+          "figmaName": "categorical/chart 4",
+          "resolvedType": "COLOR",
+          "codeToken": "--chart-4",
+          "tailwindKey": "chart-4",
+          "values": { "light": "#FFB900", "dark": "#AD46FF" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": "Chart series 4"
+        },
+        "chart/categorical/chart-5": {
+          "figmaVariableId": "VariableID:1098:7",
+          "figmaName": "categorical/chart 5",
+          "resolvedType": "COLOR",
+          "codeToken": "--chart-5",
+          "tailwindKey": "chart-5",
+          "values": { "light": "#FE9A00", "dark": "#FF2056" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": "Chart series 5"
+        },
+        "chart/sentiment/positive": {
+          "figmaVariableId": "VariableID:1098:8",
+          "figmaName": "sentiment/positive",
+          "resolvedType": "COLOR",
+          "codeToken": null,
+          "tailwindKey": null,
+          "values": { "light": "#009689", "dark": "#00BC7D" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": null,
+          "status": "new-unreviewed"
+        },
+        "chart/sentiment/negative": {
+          "figmaVariableId": "VariableID:1098:9",
+          "figmaName": "sentiment/negative",
+          "resolvedType": "COLOR",
+          "codeToken": null,
+          "tailwindKey": null,
+          "values": { "light": "#F54A00", "dark": "#FF2056" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": null,
+          "status": "new-unreviewed"
+        },
+        "chart/shades/fill": {
+          "figmaVariableId": "VariableID:1128:2",
+          "figmaName": "shades/fill",
+          "resolvedType": "COLOR",
+          "codeToken": null,
+          "tailwindKey": null,
+          "values": { "light": "#BFDEFFB2", "dark": "#475D75B2" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": null,
+          "status": "new-unreviewed"
+        },
+        "chart/shades/stroke": {
+          "figmaVariableId": "VariableID:1128:3",
+          "figmaName": "shades/stroke",
+          "resolvedType": "COLOR",
+          "codeToken": null,
+          "tailwindKey": null,
+          "values": { "light": "#8EC5FF", "dark": "#8EC5FF" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": null,
+          "status": "new-unreviewed"
+        },
+        "chart/shades/fill-2": {
+          "figmaVariableId": "VariableID:1128:4",
+          "figmaName": "shades/fill 2",
+          "resolvedType": "COLOR",
+          "codeToken": null,
+          "tailwindKey": null,
+          "values": { "light": "#AACCFFB2", "dark": "#1F4176B2" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": null,
+          "status": "new-unreviewed"
+        },
+        "chart/shades/stroke-2": {
+          "figmaVariableId": "VariableID:1128:5",
+          "figmaName": "shades/stroke 2",
+          "resolvedType": "COLOR",
+          "codeToken": null,
+          "tailwindKey": null,
+          "values": { "light": "#3F8DFF", "dark": "#3F8DFF" },
+          "aliasOf": null,
+          "aliasTargets": { "light": null, "dark": null },
+          "description": null,
+          "status": "new-unreviewed"
+        }
+      }
     }
   },
 
@@ -2709,6 +2841,14 @@
       "tokensChanged": ["spacing/control/inset-x-tight-sm", "spacing/control/inset-x-tight", "spacing/control/inset-x-tight-lg", "spacing/control/icon-inset-xs", "spacing/control/icon-inset-sm", "spacing/control/icon-inset", "spacing/row/inset-y-xs", "spacing/row/inset-y-2xs"],
       "componentsChanged": [],
       "notes": "Value changes: 0. Binding changes: 0. Renames: 0. NEW 8, shipped on the owner's instruction (IDs VariableID:4200:2-9): control/inset-x-tight-sm 6, control/inset-x-tight 10, control/inset-x-tight-lg 14, control/icon-inset-xs 6, control/icon-inset-sm 7, control/icon-inset 10, row/inset-y-xs 10, row/inset-y-2xs 7.5. MISSING 9, all ignored-candidate spacing/hacks-to-fit-scale entries deleted in Figma (3, 5p5, 6, 7, 7p5, 9, 9p5, 10, 14); map entries dropped on the owner's instruction, none was ever in CSS."
+    },
+    {
+      "timestamp": "2026-12-20T21:50:00Z",
+      "direction": "figma-to-code",
+      "action": "native-sync",
+      "tokensChanged": ["spacing/6xl", "spacing/7xl", "spacing/8xl", "spacing/9xl", "spacing/10xl", "chart/categorical/chart-1", "chart/categorical/chart-2", "chart/categorical/chart-3", "chart/categorical/chart-4", "chart/categorical/chart-5"],
+      "componentsChanged": [],
+      "notes": "Owner rulings Dec 20. Spacing 6xl 80, 7xl 96, 8xl 112, 9xl 128, 10xl 144 approved (were new-unreviewed): codeToken and tailwindKey set, written to spacing.css. New mapped collection chart colors (VariableCollectionId:1098:2; mode shadcn 1098:0 = light, shadcn-dark 1098:1 = dark), 11 variables, all raw values. categorical/chart 1-5 shipped as --chart-1..5 in the new src/styles/chart-colors.css; Figma's set wins over the hand-written blue ramp in globals.css, which is removed. sentiment/positive, sentiment/negative and shades/* mapped as new-unreviewed, not in CSS. Value changes to existing tokens: 0. Binding changes: 0. Renames: 0. MISSING: 0."
     }
   ]
 }
