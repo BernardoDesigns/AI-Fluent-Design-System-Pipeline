@@ -58,8 +58,10 @@
   --spacing-row-gap-sm: 8px;           /* Gap between parts of a small list row */
 
   /* Menu */
-  --spacing-menu-item-inset-x: 6px;    /* Inline padding of a menu or select item */
-  --spacing-menu-item-inset-y: 4px;    /* Block padding of a menu or select item */
+  --spacing-menu-item-inset-x: 8px;       /* Inline padding of a menu or select item */
+  --spacing-menu-item-inset-y: 5.5px;     /* Block padding of a menu or select item, matches the Figma menu item height */
+  --spacing-menu-item-inset-x-lg: 12px;   /* Inline padding of a large menu or select item */
+  --spacing-menu-item-inset-y-lg: 7.5px;  /* Block padding of a large menu or select item */
 
   /* Chip */
   --spacing-chip-inset-x: 8px;         /* Inline padding of badges and chips */
