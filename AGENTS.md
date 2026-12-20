@@ -14,6 +14,7 @@
 - token source: generated files win; globals.css will import src/styles/ and drop its hand-typed values (Dec 20)
 - semantic colors defined twice: src/styles/semantic-colors.css owns them; globals.css copies get removed (Dec 20)
 - spacing names: structure names (H3); Figma's control, input, inline, field, surface, row, menu and chip spacing tokens ship in src/styles/spacing.css, which globals.css now imports (Dec 20)
+- menu item padding: Figma wins; tokens retuned and select.tsx items and labels use 8 by 5.5 (Dec 20)
 - default text color: a mapping slip; remap foreground to a near black in Figma, then sync (Dec 20)
 - light mode popover: a slip; map popover to the card surface in Figma, then sync (Dec 20)
 - body font: pending, ask the owner before a build touches it (found: src/styles/typography.css sets body to the serif family; globals.css sets html to font-sans).
