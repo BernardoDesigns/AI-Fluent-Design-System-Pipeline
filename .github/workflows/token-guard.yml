@@ -1,0 +1,50 @@
+# Token guard: the generated token files change only through /sync.
+#
+# design-map.json and src/styles/ are written by the /sync command from Figma.
+# This check fails any pull request that touches them unless its branch is one
+# /sync made (design-system-update/token-sync-*). It replaces the lane rule
+# that used to protect these paths, which also blocked /sync itself.
+#
+# Require "token guard" beside "checks ok" and "paperwork" in the main ruleset.
+name: Token guard
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  token-guard:
+    name: token guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Token files change only on a /sync branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- design-map.json src/styles/)
+          if [ -z "$changed" ]; then
+            echo "No token files changed."
+            exit 0
+          fi
+          case "$HEAD_REF" in
+            design-system-update/token-sync-*)
+              echo "Token files changed on a /sync branch ($HEAD_REF):"
+              echo "$changed"
+              ;;
+            *)
+              echo "These generated token files changed outside /sync:"
+              echo "$changed"
+              echo "Make the change in Figma and run /sync, which writes them on a design-system-update/token-sync-* branch."
+              echo "Accepts: a PR that leaves design-map.json and src/styles/ alone, or one from a design-system-update/token-sync-* branch."
+              exit 1
+              ;;
+          esac
