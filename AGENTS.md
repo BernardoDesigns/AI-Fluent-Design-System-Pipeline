@@ -9,7 +9,7 @@
 - Spacing: 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64 px, from src/app/globals.css. A gap off this scale needs a reason in the SPEC.
 - Protected, never edited by a build: .claude/commands/ (the pipeline's own slash commands, changed by hand only).
 - Commands: lint `npm run lint`, typecheck `npx tsc --noEmit`, build `npm run build`.
-- Words: semantic colors means the Figma variable collection that maps to CSS custom properties like --primary, in light and dark modes; design map means design-map.json, the Figma to code mapping keyed on variable ID; sync means the /sync command that pulls Figma variables into code over the native Figma MCP and opens a branch; parent means the planned shared foundations collection; children extend it and may only override values.
+- Words: semantic colors means the Figma variable collection that maps to CSS custom properties like --primary, in light and dark modes; design map means design-map.json, the Figma to code mapping keyed on variable ID; sync means the /sync command that pulls Figma variables into code over the native Figma MCP, pushes a branch and opens the PR; parent means the planned shared foundations collection; children extend it and may only override values.
 - radius scale: pending, ask the owner before a build touches it (found: src/app/globals.css derives sm 6, md 8, lg 10, xl 14, 2xl 18 from --radius; src/styles/border-radius.css says sm 4, md 6, lg 8, xl 12, 2xl 16).
 - token source: generated files win; globals.css will import src/styles/ and drop its hand-typed values (Dec 20)
 - semantic colors defined twice: src/styles/semantic-colors.css owns them; globals.css copies get removed (Dec 20)

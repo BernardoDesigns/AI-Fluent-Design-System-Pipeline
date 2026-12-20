@@ -48,7 +48,7 @@
 
 - semantic colors | means: the Figma variable collection that maps to CSS custom properties like --primary, in light and dark modes
 - design map | means: design-map.json, the Figma to code mapping keyed on variable ID
-- sync | means: the /sync command that pulls Figma variables into code over the native Figma MCP and opens a branch
+- sync | means: the /sync command that pulls Figma variables into code over the native Figma MCP, pushes a branch and opens the PR
 - parent | means: the planned shared foundations collection; children extend it and may only override values
 
 ## Contradictions

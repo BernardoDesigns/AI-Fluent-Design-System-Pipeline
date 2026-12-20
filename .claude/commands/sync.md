@@ -1,6 +1,6 @@
 ---
-description: Full Figma-to-code token sync over the native Figma MCP. Matches on variable ID, diffs alias bindings, surfaces new variables. Creates branch, commits and pushes.
-allowed-tools: Bash(git:*), Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__use_figma
+description: Full Figma-to-code token sync over the native Figma MCP. Matches on variable ID, diffs alias bindings, surfaces new variables. Creates branch, commits, pushes and opens the PR.
+allowed-tools: Bash(git:*), Bash(gh:*), Bash(.github/atelier/pr-paperwork.sh:*), Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__use_figma
 ---
 
 # Design System Sync (native MCP)
@@ -145,9 +145,52 @@ Apply the changes:
 
 Commit all changes to this branch and push to origin.
 
+## Open the PR
+
+`main` is protected: a sync only lands through a PR that passes `checks ok`, `paperwork` and `token guard`. Open it yourself, so I only have to merge.
+
+1. Write the PR body to a temp file (outside the repo, e.g. `$TMPDIR/sync-pr-body.md`). Use exactly this shape, filled in from the diff:
+
+   ```
+   Lane: quick fix
+
+   Token sync from Figma (`/sync`, Bernardo Designs System).
+
+   | Token | Mode | Before | After |
+   |---|---|---|---|
+   | ... one row per value change, with the alias target in brackets ... |
+
+   One or two plain sentences on what changes on screen, plus any binding changes, Figma renames, NEW or MISSING (or say there are none).
+
+   ## Owed
+
+   none
+
+   ## Floor
+
+   - Gate e2e: none, the repo has no e2e tests yet.
+   - Production build: CI runs `npm run build` on this PR.
+   - Throwaway content: none, no content was added.
+   - Sketch: none, a quick fix has no sketch.
+   - Carry: none, nothing carried from before.
+   - Could not test: none, the Vercel preview shows the change.
+   ```
+
+   If NEW or MISSING entries need my call, list each under `## Owed` as `- <what> Owner: Bernardo, quick fix lane.` instead of `none`.
+
+2. Check it: `.github/atelier/pr-paperwork.sh "$TMPDIR/sync-pr-body.md"` must print `paperwork: ok`. Fix the body until it does.
+
+3. Open it as a draft: `gh pr create --draft --base main --head <branch> --title "Token sync: <short summary of what changed>" --body-file "$TMPDIR/sync-pr-body.md"`, then `gh pr edit <number> --add-assignee BernardoDesigns`.
+
+4. Wait for CI: `gh pr checks <number> --watch --required`.
+   - All required checks pass: `gh pr ready <number>`.
+   - Any fail: leave it as a draft and tell me which check failed and its last log lines. Don't push fixes to a token-sync branch by hand.
+
+If `gh` is missing or not signed in, skip steps 3 and 4 and give me the compare link instead: `https://github.com/BernardoDesigns/AI-Fluent-Design-System-Pipeline/compare/main...<branch>`. Never merge the PR yourself.
+
 ## Post-sync
 
-After pushing, give me a short summary with these sections (omit empty ones):
+After the PR step, give me a short summary with these sections (omit empty ones):
 
 - **Value changes:** `name (mode): old hex > new hex`
 - **Binding changes:** `name (mode): old target > new target` with IDs, e.g. `general/primary (light): amber/700 (VariableID:534:30373) > brand-shades/600 (VariableID:1699:20)`. Note if the resolved hex is unchanged.
@@ -155,4 +198,5 @@ After pushing, give me a short summary with these sections (omit empty ones):
 - **NEW (not shipped, needs my call):** name, ID, collection, values
 - **MISSING from Figma:** map key, ID
 - **Files modified**
+- The PR link and whether it is ready to merge or still a draft (and why)
 - The branch name and a reminder to run `./sync.sh` to restart local servers
