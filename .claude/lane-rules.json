@@ -1,0 +1,7 @@
+{
+  "protected": [
+    "src/styles/",
+    "design-map.json",
+    ".claude/commands/"
+  ]
+}
