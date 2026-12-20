@@ -4,13 +4,13 @@ A Next.js 16 design system proof of concept. Built with App Router, Tailwind v4,
 
 ## Deploying
 
-This project deploys via Vercel git integration. To ship changes:
+This project deploys via Vercel git integration. Vercel auto-deploys `main` and builds a preview for every pull request.
 
-1. `git add .`
-2. `git commit -m "descriptive message"`
-3. `git push origin main`
+`main` is protected by a ruleset: a direct push to it is refused. To ship changes:
 
-Vercel auto-deploys from the push. Never use `vercel deploy` or `vercel --prod` from the CLI. There's no local `.vercel/` link and we don't want one.
+1. Branch off `main` and commit there.
+2. Push the branch and open a pull request. Its description needs the paperwork that `.github/workflows/paperwork.yml` checks: a `Lane:` line, a `## Owed` section and a `## Floor` section (see `docs/atelier-host.md` and Atelier's `templates/ci/README.md`).
+3. Merge once `checks ok` and `paperwork` both pass. Never use `vercel deploy` or `vercel --prod` from the CLI. There's no local `.vercel/` link and we don't want one.
 
 ## File map
 
