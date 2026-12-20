@@ -2,6 +2,10 @@
 
 A Next.js 16 design system proof of concept. Built with App Router, Tailwind v4, shadcn/ui, and Storybook. Deployed to Vercel via GitHub integration.
 
+## Read first
+
+The design system's rules live in [`guidelines/`](guidelines/overview.md). Start with `guidelines/overview.md` before building, changing or reviewing anything in the system.
+
 ## Deploying
 
 This project deploys via Vercel git integration. Vercel auto-deploys `main` and builds a preview for every pull request.
@@ -19,6 +23,7 @@ public/assets/logo.png     ← B mark
 src/app/                   ← Next.js App Router pages
 src/components/            ← shadcn/ui components
 src/stories/               ← Storybook stories
+guidelines/                ← design system rules (start at overview.md)
 ```
 
 ## Storybook MCP (component source of truth)
