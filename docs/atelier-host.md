@@ -1,0 +1,75 @@
+# Atelier host: AI Fluent Design System Pipeline
+
+## Design system
+
+- Kind: in-repo
+- Package: none
+- Wrappers: src/components/ui/
+- Look up parts: storybook
+
+## Approved and legacy
+
+- approved: `src/components/ui/` | why: the 12 shadcn parts (radix-nova style) the pipeline maps to Figma and Storybook serves through its MCP
+- legacy: `src/stories/Button.tsx` | instead: `src/components/ui/button.tsx`
+- legacy: `src/stories/Header.tsx` | instead: compose from `src/components/ui/`
+- legacy: `src/stories/Page.tsx` | instead: compose from `src/components/ui/`
+
+## Tokens
+
+- Use: semantic
+- Source: src/styles/semantic-colors.css
+- Never: raw hex or oklch values in components, and Tailwind palette classes such as bg-neutral-500
+
+## Breakpoints
+
+- sm = 375px | host: none
+- md = 768px | host: md
+- lg = 1280px | host: xl
+
+## Spacing scale
+
+- Unit: px
+- Scale: 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64
+- Source: src/app/globals.css
+
+## Protected paths
+
+- src/styles/ | why: generated from design-map.json by /sync, never edited by hand
+- design-map.json | why: written only by /sync, keyed on Figma variable IDs
+- .claude/commands/ | why: the pipeline's own slash commands, changed by hand only
+
+## Commands
+
+- Lint: npm run lint
+- Typecheck: npx tsc --noEmit
+- Test: none
+- E2E: none
+- Build: npm run build
+
+## Glossary
+
+- semantic colors | means: the Figma variable collection that maps to CSS custom properties like --primary, in light and dark modes
+- design map | means: design-map.json, the Figma to code mapping keyed on variable ID
+- sync | means: the /sync command that pulls Figma variables into code over the native Figma MCP and opens a branch
+- parent | means: the planned shared foundations collection; children extend it and may only override values
+
+## Contradictions
+
+- radius scale | found: src/app/globals.css derives sm 6, md 8, lg 10, xl 14, 2xl 18 from --radius; src/styles/border-radius.css says sm 4, md 6, lg 8, xl 12, 2xl 16 | ruling: pending
+- token source | found: src/app/globals.css is the only token file loaded (layout.tsx, .storybook/preview.tsx); the generated src/styles/*.css files are imported nowhere | ruling: generated files win; globals.css will import src/styles/ and drop its hand-typed values (Dec 20)
+- semantic colors defined twice | found: src/app/globals.css and src/styles/semantic-colors.css; --destructive-foreground exists only in the second | ruling: src/styles/semantic-colors.css owns them; globals.css copies get removed (Dec 20)
+- spacing names | found: src/styles/spacing.css has a named scale (3xs to 5xl) imported nowhere; components use Tailwind numeric steps, including 6px (gap-1.5) and 10px (px-2.5) that the named scale lacks | ruling: pending
+- default text color | found: --foreground is #737373 in light mode, the same as --muted-foreground, while --card-foreground is #0A0A0A (src/app/globals.css) | ruling: a mapping slip; remap foreground to a near black in Figma, then sync (Dec 20)
+- light mode popover | found: --popover is #000000 on a #FFFFFF page in light mode and inverts in dark (src/app/globals.css) | ruling: a slip; map popover to the card surface in Figma, then sync (Dec 20)
+- body font | found: src/styles/typography.css sets body to the serif family; globals.css sets html to font-sans | ruling: pending
+
+## Review
+
+- major: a component bound to a raw hex value or a Tailwind palette class instead of a semantic token, because it will ignore parent and child overrides
+- quiet: src/stories/assets/ | why: Storybook starter images, not part of the system
+- Minor cap: 5
+
+## Team constraints
+
+- Vercel deploys main on every push; never run vercel deploy or vercel --prod from the CLI
+- Before building or changing UI, check the Storybook MCP (docs-list, then docs-show) and never guess props
