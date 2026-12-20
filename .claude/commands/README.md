@@ -6,7 +6,7 @@ Type `/project:commandname` in Claude Code to run any of these.
 | Command | What it does |
 |---------|-------------|
 | `/project:status` | Pre-flight check. Verifies Figma connection, git state, dependencies. Run this first. |
-| `/project:sync` | Full sync over the native Figma MCP. Creates branch, syncs all tokens from Figma by variable ID, commits and pushes. |
+| `/project:sync` | Full sync over the native Figma MCP. Creates branch, syncs all tokens from Figma by variable ID, commits, pushes and opens the PR (marked ready once CI is green). |
 | `/project:sync-legacy` | RETIRED. Old Desktop Bridge sync, kept for reference. Don't run. |
 | `/project:reset` | Emergency reset. Returns to clean main, clears all caches. |
 | `/project:map` | Quick summary of everything in design-map.json. |
