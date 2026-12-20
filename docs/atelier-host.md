@@ -34,8 +34,6 @@
 
 ## Protected paths
 
-- src/styles/ | why: generated from design-map.json by /sync, never edited by hand
-- design-map.json | why: written only by /sync, keyed on Figma variable IDs
 - .claude/commands/ | why: the pipeline's own slash commands, changed by hand only
 
 ## Commands
@@ -72,4 +70,5 @@
 ## Team constraints
 
 - Vercel deploys main on every push; never run vercel deploy or vercel --prod from the CLI
+- Only /sync changes design-map.json and src/styles/, on a design-system-update/token-sync-* branch; the token guard workflow fails any other PR that touches them
 - Before building or changing UI, check the Storybook MCP (docs-list, then docs-show) and never guess props
