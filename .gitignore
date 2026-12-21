@@ -48,3 +48,7 @@ storybook-static
 *.swp
 *.swo
 *~
+
+# Pixel diff output and fetched Figma images
+pixel-diff/out/
+pixel-diff/figma/
