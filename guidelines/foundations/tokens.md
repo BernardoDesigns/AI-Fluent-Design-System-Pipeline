@@ -50,7 +50,7 @@ Structures in use today (Dec 20):
 - Do not make the padding inside a component bigger than the gap around it. Space inside a box should read as tighter than the space between boxes, or the parts stop looking grouped.
 - This applies to any child that draws a box (a fill or a stroke) in an auto layout container. Compare the child's padding on the container's direction with the container's gap.
 - `/sync` checks this on every run and flags breaks without blocking. Flagged breaks are questions for Bernardo, not orders to change anything. Do not change a component's spacing to clear a flag without his yes.
-- Joined children (gap 0, like segmented controls and avatar stacks) and wrapped or space-between containers are not checked.
+- Joined children and hairline grids (gap 2 or less, like segmented controls, avatar stacks and calendar day cells) and wrapped or space-between containers are not checked. Those gaps are cell borders, not spacing, so the rule doesn't apply.
 - TODO: The check flags label-to-field gaps (a 4 gap above an input with 7.5 inner padding) and button rows (16 padding, 8 gap). Should those count as breaks, or be exempt once the noise is reviewed?
 
 ## Fonts

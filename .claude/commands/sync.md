@@ -152,7 +152,7 @@ for (const c of comps) {
   for (const p of frames) {
     if (!isAuto(p) || p.primaryAxisAlignItems === 'SPACE_BETWEEN' || p.layoutWrap === 'WRAP') continue;
     const gap = p.itemSpacing;
-    if (gap <= 0) continue; // joined or overlapping children (segmented controls, avatar stacks)
+    if (gap <= 2) continue; // joined or hairline gaps: segmented controls, avatar stacks, calendar day grids
     const kids = p.children.filter(k => k.visible && k.layoutPositioning !== 'ABSOLUTE');
     if (kids.length < 2) continue;
     for (const k of kids) {
