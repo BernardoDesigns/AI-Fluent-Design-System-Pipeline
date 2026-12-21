@@ -10,7 +10,9 @@ This folder is the design system's rule book for people and agents. Read it befo
 4. [foundations/figma-library.md](foundations/figma-library.md) before you name a page, component or layer in Figma.
 5. [governance/agent-permissions.md](governance/agent-permissions.md) before an agent writes to Figma or the repo.
 6. [governance/releases.md](governance/releases.md) before you publish the parent library.
-7. [AGENTS.md](../AGENTS.md) for the Atelier host rules (approved parts, legacy parts, breakpoints, review rules, past rulings). Its block is generated from [docs/atelier-host.md](../docs/atelier-host.md); change that file, not the block.
+7. [governance/bringing-work-in.md](governance/bringing-work-in.md) before you bring in anything made outside the system.
+8. [evals/prompts.md](evals/prompts.md) after every parent publish, to run and log the standing evals.
+9. [AGENTS.md](../AGENTS.md) for the Atelier host rules (approved parts, legacy parts, breakpoints, review rules, past rulings). Its block is generated from [docs/atelier-host.md](../docs/atelier-host.md); change that file, not the block.
 
 ## Hard rules
 
@@ -34,6 +36,8 @@ Each fact lives in one place. Link to it; do not copy it.
 | Rulings on Figma vs code disagreements | `docs/atelier-host.md`, Contradictions |
 | How tokens get added and named | [foundations/tokens.md](foundations/tokens.md) |
 | Who may write where | [governance/agent-permissions.md](governance/agent-permissions.md) |
+| How outside work comes in | [governance/bringing-work-in.md](governance/bringing-work-in.md) |
+| Eval prompts, pass criteria and the run log | [evals/prompts.md](evals/prompts.md) |
 | Parent versions and what changed | [CHANGELOG.md](CHANGELOG.md), rules in [governance/releases.md](governance/releases.md) |
 
 ## Logs (records, not rules)
@@ -45,4 +49,3 @@ Each fact lives in one place. Link to it; do not copy it.
 
 - TODO: `components/`: when to use and when never to use each part. Where do the existing `*.component.md` specs live today, so they can move here?
 - TODO: `composition/`: page shell, forms, tables, empty and error states. Which screen should be the first worked example?
-- TODO: `evals/prompts.md`: Test Runs A and B with their pass criteria (H7). Where is the latest copy of each? Each run also logs a gap count: the questions the agent could not answer from these files (H9).
