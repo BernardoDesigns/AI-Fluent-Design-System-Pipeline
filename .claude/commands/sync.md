@@ -134,7 +134,7 @@ Scope stays at the collections already in the map. Don't read or add other colle
 Rule: padding inside a component is never bigger than the gap around it (see `guidelines/foundations/tokens.md`, "Inside vs outside"). This step reports breaks of that rule. It never blocks the sync, never creates a branch on its own, and never writes to Figma.
 
 1. One read-only `use_figma` call that returns the page list: `figma.root.children.map(p => ({ id: p.id, name: p.name }))`.
-2. Scan only the component pages: every page after `Colors` and before `Screen examples`, skipping pages named `---`. Page names may start with a status marker (`✅ ` or `🚧 `); ignore it when matching, so `✅ Colors` counts as `Colors`. Run one read-only call per page, all in the same message, with this script (set `PAGE_ID`):
+2. Scan only the component pages: every page after `Colors` and before `Screen examples`, skipping pages named `---`. Run one read-only call per page, all in the same message, with this script (set `PAGE_ID`):
 
 ```js
 const PAGE_ID = "<page id>";
