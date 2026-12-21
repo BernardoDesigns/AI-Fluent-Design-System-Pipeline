@@ -134,7 +134,7 @@ Scope stays at the collections already in the map. Don't read or add other colle
 Rule: padding inside a component is never bigger than the gap around it (see `guidelines/foundations/tokens.md`, "Inside vs outside"). This step reports breaks of that rule. It never blocks the sync, never creates a branch on its own, and never writes to Figma.
 
 1. One read-only `use_figma` call that returns the page list: `figma.root.children.map(p => ({ id: p.id, name: p.name }))`.
-2. Scan only the component pages: every page after `Colors` and before `Screen examples`, skipping pages named `---`. Run one read-only call per page, all in the same message, with this script (set `PAGE_ID`):
+2. Scan only the component pages: every page after `Colors` and before `Screen examples`, skipping pages named `---`. Page names may start with a status marker (`✅ ` or `🚧 `); ignore it when matching, so `✅ Colors` counts as `Colors`. Run one read-only call per page, all in the same message, with this script (set `PAGE_ID`):
 
 ```js
 const PAGE_ID = "<page id>";
@@ -145,6 +145,15 @@ const comps = page.findAllWithCriteria({ types: ['COMPONENT'] });
 const boxed = n => (('fills' in n) && Array.isArray(n.fills) && n.fills.some(f => f.visible !== false && (f.opacity ?? 1) > 0))
   || (('strokes' in n) && n.strokes.some(s => s.visible !== false) && n.strokeWeight > 0);
 const isAuto = n => n.layoutMode && n.layoutMode !== 'NONE' && n.layoutMode !== 'GRID';
+// Controls (buttons, inputs, selects) keep their own padding: rows of them and fields may sit closer (ruling Dec 21).
+const CONTROL = /(^|[\s/_.])(button|input|select|textarea|combobox)\b/i;
+const isControl = async n => {
+  if (n.type !== 'INSTANCE') return false;
+  const mc = await n.getMainComponentAsync();
+  if (!mc) return false;
+  const name = mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.name : mc.name;
+  return CONTROL.test(name);
+};
 const flags = []; let checked = 0;
 for (const c of comps) {
   const owner = c.parent && c.parent.type === 'COMPONENT_SET' ? c.parent.name : c.name;
@@ -157,6 +166,7 @@ for (const c of comps) {
     if (kids.length < 2) continue;
     for (const k of kids) {
       if (!('layoutMode' in k) || !isAuto(k) || !boxed(k)) continue;
+      if (await isControl(k)) continue;
       checked++;
       const inside = p.layoutMode === 'HORIZONTAL' ? Math.max(k.paddingLeft, k.paddingRight) : Math.max(k.paddingTop, k.paddingBottom);
       if (inside > gap) flags.push(`${owner} | ${p.name} > ${k.name} | inside ${inside} > outside ${gap}`);
