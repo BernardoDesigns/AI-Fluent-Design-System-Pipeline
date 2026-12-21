@@ -35,3 +35,5 @@ There is one Figma file today, Bernardo Designs System (`oodzXY4lwyWIu5qK05VTP7`
 - Save a Figma version before and after any write, so every change can be rolled back.
 - Do not edit `.claude/commands/`, `design-map.json` or `src/styles/` outside the paths in [overview.md](../overview.md).
 - Do not enter passkeys or approve security prompts. Bernardo does those himself.
+- Do not add, remove or rename a component's slots, props or variants without Bernardo's yes. One such change per PR, with the reason in the description. Why: an agent once quietly removed two slots and every screen inherited a decision nobody made (learnings #132).
+- Fix it in the system, never in the app. Do not patch a component or token where it is used. Every line in `overrides.css` (once H4 creates it) names the upstream fix it is waiting on.
