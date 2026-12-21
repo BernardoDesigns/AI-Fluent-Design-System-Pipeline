@@ -45,4 +45,4 @@ Each fact lives in one place. Link to it; do not copy it.
 
 - TODO: `components/`: when to use and when never to use each part. Where do the existing `*.component.md` specs live today, so they can move here?
 - TODO: `composition/`: page shell, forms, tables, empty and error states. Which screen should be the first worked example?
-- TODO: `evals/prompts.md`: Test Runs A and B with their pass criteria (H7). Where is the latest copy of each?
+- TODO: `evals/prompts.md`: Test Runs A and B with their pass criteria (H7). Where is the latest copy of each? Each run also logs a gap count: the questions the agent could not answer from these files (H9).
