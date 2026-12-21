@@ -1,7 +1,7 @@
 {
   "$schema": "design-map-v1",
   "version": "1.0.0",
-  "lastSynced": "2026-12-20T21:50:00Z",
+  "lastSynced": "2026-12-21T15:48:07Z",
   "lastSyncDirection": "figma-to-code",
 
   "meta": {
@@ -1611,6 +1611,7 @@
           "Regular": "400",
           "Medium": "500",
           "Semibold": "600",
+          "SemiBold": "600",
           "Bold": "700",
           "ExtraBold": "800",
           "Black": "900"
@@ -1623,8 +1624,8 @@
           "resolvedType": "STRING",
           "codeToken": "--font-family-sans",
           "tailwindKey": "fontFamily.sans",
-          "values": { "default": "SF Pro Rounded" },
-          "codeFallbacks": "-apple-system, BlinkMacSystemFont, ui-rounded, system-ui, sans-serif",
+          "values": { "default": "Source Sans 3" },
+          "codeFallbacks": "system-ui, sans-serif",
           "aliasOf": null,
           "aliasTargets": { "default": null },
           "description": "Sans-serif font family"
@@ -1659,7 +1660,7 @@
           "resolvedType": "STRING",
           "codeToken": "--font-family-headings",
           "tailwindKey": "fontFamily.headings",
-          "values": { "default": "SF Pro Rounded" },
+          "values": { "default": "Source Sans 3" },
           "aliasOf": "font definitions/font-family-sans",
           "aliasTargets": { "default": { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans", "chain": [ { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans" } ] } },
           "description": "Headings font family"
@@ -1681,7 +1682,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-1-font-family",
           "tailwindKey": "fontFamily.h1",
-          "values": { "default": "SF Pro Rounded" },
+          "values": { "default": "Source Sans 3" },
           "aliasOf": "font definitions/font-family-sans",
           "aliasTargets": { "default": { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans", "chain": [ { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans" } ] } },
           "description": "Heading 1 font family"
@@ -1692,7 +1693,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-1-weight",
           "tailwindKey": "fontWeight.h1",
-          "values": { "default": "Semibold" },
+          "values": { "default": "SemiBold" },
           "aliasOf": null,
           "aliasTargets": { "default": null },
           "description": "Heading 1 font weight"
@@ -1751,7 +1752,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-2-font-family",
           "tailwindKey": "fontFamily.h2",
-          "values": { "default": "SF Pro Rounded" },
+          "values": { "default": "Source Sans 3" },
           "aliasOf": "font definitions/font-family-sans",
           "aliasTargets": { "default": { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans", "chain": [ { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans" } ] } },
           "description": "Heading 2 font family"
@@ -1762,7 +1763,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-2-weight",
           "tailwindKey": "fontWeight.h2",
-          "values": { "default": "Semibold" },
+          "values": { "default": "SemiBold" },
           "aliasOf": null,
           "aliasTargets": { "default": null },
           "description": "Heading 2 font weight"
@@ -1821,7 +1822,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-3-font-family",
           "tailwindKey": "fontFamily.h3",
-          "values": { "default": "SF Pro Rounded" },
+          "values": { "default": "Source Sans 3" },
           "aliasOf": "font definitions/font-family-sans",
           "aliasTargets": { "default": { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans", "chain": [ { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans" } ] } },
           "description": "Heading 3 font family"
@@ -1832,7 +1833,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-3-weight",
           "tailwindKey": "fontWeight.h3",
-          "values": { "default": "Semibold" },
+          "values": { "default": "SemiBold" },
           "aliasOf": null,
           "aliasTargets": { "default": null },
           "description": "Heading 3 font weight"
@@ -1891,7 +1892,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-4-font-family",
           "tailwindKey": "fontFamily.h4",
-          "values": { "default": "SF Pro Rounded" },
+          "values": { "default": "Source Sans 3" },
           "aliasOf": "font definitions/font-family-sans",
           "aliasTargets": { "default": { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans", "chain": [ { "id": "VariableID:845:1253574", "name": "font definitions/font-family-sans" } ] } },
           "description": "Heading 4 font family"
@@ -1902,7 +1903,7 @@
           "resolvedType": "STRING",
           "codeToken": "--heading-4-weight",
           "tailwindKey": "fontWeight.h4",
-          "values": { "default": "Semibold" },
+          "values": { "default": "SemiBold" },
           "aliasOf": null,
           "aliasTargets": { "default": null },
           "description": "Heading 4 font weight"
@@ -2497,35 +2498,35 @@
 
   "fontConfig": {
     "sans": {
-      "currentValue": "SF Pro Rounded",
-      "fallbackStack": "-apple-system, BlinkMacSystemFont, ui-rounded, system-ui, sans-serif",
-      "cdnProvider": "system",
-      "cdnWeights": [],
+      "currentValue": "Source Sans 3",
+      "fallbackStack": "system-ui, sans-serif",
+      "cdnProvider": "google-fonts",
+      "cdnWeights": [400, 600],
       "syncTargets": [
         {
           "file": "src/app/layout.tsx",
           "action": "replace-cdn-link",
-          "description": "SF Pro Rounded is a system font — remove sans family param from the Google Fonts href"
+          "description": "Replace the Source Sans 3 family param in the Google Fonts href"
         },
         {
           "file": ".storybook/preview-head.html",
           "action": "replace-cdn-link",
-          "description": "SF Pro Rounded is a system font — remove sans family param from the Google Fonts href and update body font-family"
+          "description": "Replace the Source Sans 3 family param in the Google Fonts href and update body font-family"
         },
         {
           "file": "src/app/globals.css",
           "action": "replace-css-variable",
-          "description": "Update --font-sans to SF Pro Rounded with -apple-system fallback stack"
+          "description": "--font-sans points at var(--font-family-sans); no literal family to change"
         },
         {
           "file": "src/styles/typography.css",
           "action": "replace-css-variable",
-          "description": "Update --font-family-sans to SF Pro Rounded with -apple-system fallback stack"
+          "description": "Update --font-family-sans to Source Sans 3 with system-ui, sans-serif fallback stack"
         },
         {
           "file": "design-map.json",
           "action": "update-typography-assignments",
-          "description": "Update typographyAssignments.font-sans.resolvedFont to SF Pro Rounded"
+          "description": "Update typographyAssignments.font-sans.resolvedFont to Source Sans 3"
         }
       ]
     },
@@ -2602,7 +2603,7 @@
     "font-sans": {
       "token": "font-definitions/font-family-sans",
       "cssVar": "--font-family-sans",
-      "resolvedFont": "SF Pro Rounded",
+      "resolvedFont": "Source Sans 3",
       "usage": "Headings, button labels, UI controls"
     },
     "font-serif": {
@@ -2849,6 +2850,25 @@
       "tokensChanged": ["spacing/6xl", "spacing/7xl", "spacing/8xl", "spacing/9xl", "spacing/10xl", "chart/categorical/chart-1", "chart/categorical/chart-2", "chart/categorical/chart-3", "chart/categorical/chart-4", "chart/categorical/chart-5"],
       "componentsChanged": [],
       "notes": "Owner rulings Dec 20. Spacing 6xl 80, 7xl 96, 8xl 112, 9xl 128, 10xl 144 approved (were new-unreviewed): codeToken and tailwindKey set, written to spacing.css. New mapped collection chart colors (VariableCollectionId:1098:2; mode shadcn 1098:0 = light, shadcn-dark 1098:1 = dark), 11 variables, all raw values. categorical/chart 1-5 shipped as --chart-1..5 in the new src/styles/chart-colors.css; Figma's set wins over the hand-written blue ramp in globals.css, which is removed. sentiment/positive, sentiment/negative and shades/* mapped as new-unreviewed, not in CSS. Value changes to existing tokens: 0. Binding changes: 0. Renames: 0. MISSING: 0."
+    },
+    {
+      "timestamp": "2026-12-21T15:48:07Z",
+      "direction": "figma-to-code",
+      "action": "native-sync",
+      "tokensChanged": [
+        "font-definitions/font-family-sans",
+        "font-definitions/font-family-headings",
+        "heading-1/font-family",
+        "heading-2/font-family",
+        "heading-3/font-family",
+        "heading-4/font-family",
+        "heading-1/weight",
+        "heading-2/weight",
+        "heading-3/weight",
+        "heading-4/weight"
+      ],
+      "componentsChanged": [],
+      "notes": "File guard passed: live file oodzXY4lwyWIu5qK05VTP7, read through the claude.ai Figma connector (same official Figma MCP server; plugin_figma connection was not loaded). Matched on figmaVariableId across 5 mapped collections (200 variables, no truncation, no multi-mode chain hops). Value changes: 10 token-modes. font-family-sans SF Pro Rounded > Source Sans 3, cascading through aliases to font-family-headings and heading-1..4/font-family. heading-1..4/weight Semibold > SemiBold (Figma style name for Source Sans 3): same weight, 600. weightMap gained \"SemiBold\": \"600\" so both spellings resolve; typography.css heading weights already 600, unchanged. fontConfig.sans moved from system font to google-fonts (400, 600), which layout.tsx and preview-head.html already load. typography.css --font-family-sans updated. Binding changes: 0. Renames: 0. NEW: 0. MISSING: 0. Spacing check (flag only, first recorded run): 241 breaks across 50 component pages, 282 pairs checked."
     }
   ]
 }
