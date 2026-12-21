@@ -23,3 +23,5 @@ Figma file: `oodzXY4lwyWIu5qK05VTP7` (Bernardo Designs System).
 ## Status today
 
 - TODO: Most pages and layers predate these rules. Rename them during the clean-file handoff, or page by page alongside the hacks migration?
+- TODO: Run B (2026-12-21) found no floating toolbar surface. Should a Toolbar container (pill, card surface, shadow) join the library, or should toolbars use Popover content?
+- TODO: Run B (2026-12-21) found no selected or editing state for a content block. Is that a library component, or does it belong to the CMS product only?

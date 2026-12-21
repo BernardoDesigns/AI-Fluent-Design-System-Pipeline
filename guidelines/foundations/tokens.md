@@ -55,9 +55,9 @@ Structures in use today (Dec 20):
 
 ## Fonts
 
-- Body text, labels and controls use `font-family-body`, which points to the serif (Source Serif 4). Only the heading 1 to 4 text styles and caption use the sans (`font-family-headings`, SF Pro Rounded). Component titles, such as Card titles, are serif in Figma, so they stay serif in code. Code sets the serif on `html` and uses `font-sans` only where Figma uses a heading or caption style (ruling Dec 20: serif body, as Figma has it).
+- Body text, labels and controls use `font-family-body`, which points to the serif (Source Serif 4). Only the heading 1 to 4 text styles and caption use the sans (`font-family-headings`, Source Sans 3). Component titles, such as Card titles, are serif in Figma, so they stay serif in code. Code sets the serif on `html` and uses `font-sans` only where Figma uses a heading or caption style (ruling Dec 20: serif body, as Figma has it).
 - Never set a font family by hand in a component. Point at the font variables.
-- SF Pro Rounded is an Apple system font: Apple devices show it, others fall back to the system sans, and it cannot be embedded on the web. Whether to swap it for a web licensed sans is still open.
+- No licensed fonts. Every family in the parent must be free to embed on the web and loadable by agents: Source Sans 3 (sans), Source Serif 4 (serif), Sometype Mono (mono). If a licensed font shows up, swap it for Source Sans 3 (ruling Dec 21). SF Pro Rounded was dropped for this reason: agents could not load it in Figma and the web could not embed it.
 
 ## Chart colors
 
