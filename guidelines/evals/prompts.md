@@ -117,5 +117,6 @@ Once per new prompt template, run B twice: once with a one line prompt and once 
 | Date | Parent version | Run | Result | Gap count | Inventions | Notes |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | Unreleased (after 1.0.0) | B | Pass | 2 | 0 | **Baseline for Run B.** CMS editor sketch, icons version. Gaps: floating toolbar surface, selected content block (both built as labeled token-only frames). Self check clean: 12 instances, 0 detached, 0 raw values. Heading copy left as "heading 2" because the connector can't load SF Pro Rounded (Apple font license not accepted). Scratch page "Eval Run B · CMS editor · 2026-12-21" |
+| 2026-12-21 | Unreleased (Toolbar + Card Selected added) | B, mapping only | Pass | 0 | 0 | Same sketch, step 2 only, read against the live library. Toolbar maps to `Toolbar` Style=Floating, the edited block to `Card` Selected?=Yes. Not a full run: the scratch file predates the new parts. Full rerun needs a fresh duplicate |
 
 - Baseline (ruling Dec 21): the 2026-12-21 Run B, gap count 2. Compare every later Run B against it. Run A gets its own baseline on its first logged run.
