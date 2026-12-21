@@ -18,5 +18,5 @@ Figma file: `oodzXY4lwyWIu5qK05VTP7` (Bernardo Designs System).
 ## Status today
 
 - TODO: Layers and internal parts still predate the naming rules. Rename them during the clean-file handoff, or page by page?
-- TODO: Run B (2026-12-21) found no floating toolbar surface. Should a Toolbar container (pill, card surface, shadow) join the library, or should toolbars use Popover content?
-- TODO: Run B (2026-12-21) found no selected or editing state for a content block. Is that a library component, or does it belong to the CMS product only?
+- Toolbar (ruling Dec 21): a row of related controls is the `Toolbar` component (page `Toolbar`, `toolbar.tsx`), never Popover content. `Style=Floating` sits over content, `Style=Attached` sits on top of a panel. Fill it with Small ghost Toggle Icon Buttons and vertical Separators.
+- Selected surface (ruling Dec 21): a picked or editing block is a `Card` with `Selected?=Yes` (`selected` in code), a 2px `focus/ring` outline. Product-only details, such as an edit icon, stay in the product.

@@ -24,6 +24,9 @@ const meta = {
       control: "select",
       options: ["default", "sm"],
     },
+    selected: {
+      control: "boolean",
+    },
   },
 } satisfies Meta<typeof Card>;
 
@@ -85,6 +88,21 @@ export const WithAction: Story = {
       <CardContent>
         <p className="font-serif text-muted-foreground">
           Inbox updates will appear here.
+        </p>
+      </CardContent>
+    </Card>
+  ),
+};
+
+// ─── Selected (Figma: Selected?=Yes) ─────────────────────────────────────────
+
+export const Selected: Story = {
+  args: { selected: true },
+  render: (args) => (
+    <Card {...args} className="w-80">
+      <CardContent>
+        <p className="font-serif text-muted-foreground">
+          A selected card, such as a content block being edited.
         </p>
       </CardContent>
     </Card>
