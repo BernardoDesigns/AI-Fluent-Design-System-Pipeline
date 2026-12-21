@@ -45,6 +45,14 @@ Structures in use today (Dec 20):
 - TODO: Components still use Tailwind numeric classes (`px-4`, `h-9`) that match these tokens by value. Should components switch to the tokens (for example `px-(--spacing-control-inset-x)`), and when?
 - The `hacks to fit scale` group is gone (all 9 removed Dec 20). If a value has no token, raise it with Bernardo; do not bind to the absolute scale.
 
+## Inside vs outside
+
+- Do not make the padding inside a component bigger than the gap around it. Space inside a box should read as tighter than the space between boxes, or the parts stop looking grouped.
+- This applies to any child that draws a box (a fill or a stroke) in an auto layout container. Compare the child's padding on the container's direction with the container's gap.
+- `/sync` checks this on every run and flags breaks without blocking. Flagged breaks are questions for Bernardo, not orders to change anything. Do not change a component's spacing to clear a flag without his yes.
+- Joined children (gap 0, like segmented controls and avatar stacks) and wrapped or space-between containers are not checked.
+- TODO: The check flags label-to-field gaps (a 4 gap above an input with 7.5 inner padding) and button rows (16 padding, 8 gap). Should those count as breaks, or be exempt once the noise is reviewed?
+
 ## Fonts
 
 - Body text, labels and controls use `font-family-body`, which points to the serif (Source Serif 4). Only the heading 1 to 4 text styles and caption use the sans (`font-family-headings`, SF Pro Rounded). Component titles, such as Card titles, are serif in Figma, so they stay serif in code. Code sets the serif on `html` and uses `font-sans` only where Figma uses a heading or caption style (ruling Dec 20: serif body, as Figma has it).

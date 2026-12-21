@@ -1,5 +1,5 @@
 ---
-description: Full Figma-to-code token sync over the native Figma MCP. Matches on variable ID, diffs alias bindings, surfaces new variables. Creates branch, commits, pushes and opens the PR.
+description: Full Figma-to-code token sync over the native Figma MCP. Matches on variable ID, diffs alias bindings, surfaces new variables, flags inside-vs-outside spacing breaks. Creates branch, commits, pushes and opens the PR.
 allowed-tools: Bash(git:*), Bash(gh:*), Bash(bash .github/atelier/pr-paperwork.sh:*), Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__use_figma
 ---
 
@@ -129,17 +129,59 @@ Names containing `test/` or `obra-shadcn-docs/`: still add a draft entry, but ma
 
 Scope stays at the collections already in the map. Don't read or add other collections this run.
 
+## Spacing check (flag only)
+
+Rule: padding inside a component is never bigger than the gap around it (see `guidelines/foundations/tokens.md`, "Inside vs outside"). This step reports breaks of that rule. It never blocks the sync, never creates a branch on its own, and never writes to Figma.
+
+1. One read-only `use_figma` call that returns the page list: `figma.root.children.map(p => ({ id: p.id, name: p.name }))`.
+2. Scan only the component pages: every page after `Colors` and before `Screen examples`, skipping pages named `---`. Run one read-only call per page, all in the same message, with this script (set `PAGE_ID`):
+
+```js
+const PAGE_ID = "<page id>";
+const page = await figma.getNodeByIdAsync(PAGE_ID);
+await figma.setCurrentPageAsync(page);
+const comps = page.findAllWithCriteria({ types: ['COMPONENT'] });
+// A child only has a visible "inside" if it draws a box (fill or stroke).
+const boxed = n => (('fills' in n) && Array.isArray(n.fills) && n.fills.some(f => f.visible !== false && (f.opacity ?? 1) > 0))
+  || (('strokes' in n) && n.strokes.some(s => s.visible !== false) && n.strokeWeight > 0);
+const isAuto = n => n.layoutMode && n.layoutMode !== 'NONE' && n.layoutMode !== 'GRID';
+const flags = []; let checked = 0;
+for (const c of comps) {
+  const owner = c.parent && c.parent.type === 'COMPONENT_SET' ? c.parent.name : c.name;
+  const frames = [c, ...c.findAll(n => ['FRAME', 'INSTANCE', 'COMPONENT'].includes(n.type) && isAuto(n))];
+  for (const p of frames) {
+    if (!isAuto(p) || p.primaryAxisAlignItems === 'SPACE_BETWEEN' || p.layoutWrap === 'WRAP') continue;
+    const gap = p.itemSpacing;
+    if (gap <= 0) continue; // joined or overlapping children (segmented controls, avatar stacks)
+    const kids = p.children.filter(k => k.visible && k.layoutPositioning !== 'ABSOLUTE');
+    if (kids.length < 2) continue;
+    for (const k of kids) {
+      if (!('layoutMode' in k) || !isAuto(k) || !boxed(k)) continue;
+      checked++;
+      const inside = p.layoutMode === 'HORIZONTAL' ? Math.max(k.paddingLeft, k.paddingRight) : Math.max(k.paddingTop, k.paddingBottom);
+      if (inside > gap) flags.push(`${owner} | ${p.name} > ${k.name} | inside ${inside} > outside ${gap}`);
+    }
+  }
+}
+const grouped = {};
+for (const f of flags) grouped[f] = (grouped[f] || 0) + 1; // variants repeat the same break
+return { fileKey: figma.fileKey, page: page.name, checked, flagged: flags.length, breaks: Object.entries(grouped).map(([k, n]) => `${k} (x${n})`) };
+```
+
+3. Check `fileKey` in every response is still `oodzXY4lwyWIu5qK05VTP7`. If not, STOP.
+4. Keep the totals (pages scanned, pairs checked, breaks) and the grouped list for the summary and the PR body. Do not change any file because of them.
+
 ## Sync
 
 Do this only after Read Figma, Match and Diff are complete. The diff runs on `main`, before any branch exists.
 
-If nothing changed (no value, binding, `figmaName`, NEW or MISSING): **don't create a branch.** Stay on `main`, make no commit, don't push, and tell me it's in sync.
+If nothing changed (no value, binding, `figmaName`, NEW or MISSING): **don't create a branch.** Stay on `main`, make no commit, don't push, and tell me it's in sync. Still give me the spacing check results.
 
 Otherwise, switch to a new branch named `design-system-update/token-sync-{today's date and time as YYYY-MM-DD-HHmm}`.
 
 Apply the changes:
 
-- design-map.json: `figmaName` updates, `values`, `aliasOf`, `aliasTargets`, draft NEW entries, `lastSynced` (ISO timestamp), `lastSyncDirection: "figma-to-code"`, and append a `syncLog` entry (`timestamp`, `direction`, `action: "native-sync"`, `tokensChanged`, `componentsChanged`, `notes` including binding changes, NEW and MISSING counts).
+- design-map.json: `figmaName` updates, `values`, `aliasOf`, `aliasTargets`, draft NEW entries, `lastSynced` (ISO timestamp), `lastSyncDirection: "figma-to-code"`, and append a `syncLog` entry (`timestamp`, `direction`, `action: "native-sync"`, `tokensChanged`, `componentsChanged`, `notes` including binding changes, NEW and MISSING counts, and the spacing check break count).
 - Code files: only for matched tokens whose resolved value changed.
 - For any font-family changes, read the `fontConfig.fonts` section and follow every `syncTarget` for each changed font.
 
@@ -161,6 +203,8 @@ Commit all changes to this branch and push to origin.
    | ... one row per value change, with the alias target in brackets ... |
 
    One or two plain sentences on what changes on screen, plus any binding changes, Figma renames, NEW or MISSING (or say there are none).
+
+   Spacing check (flag only): <N> breaks across <pages> component pages. List each grouped break on its own line, or say there are none.
 
    ## Owed
 
@@ -197,6 +241,7 @@ After the PR step, give me a short summary with these sections (omit empty ones)
 - **Figma renames:** `map key (VariableID): old figmaName > new figmaName`. Mark any where `codeToken`/`tailwindKey` might need a human rename.
 - **NEW (not shipped, needs my call):** name, ID, collection, values
 - **MISSING from Figma:** map key, ID
+- **Spacing check (flag only):** totals, then each grouped break. Say if the count went up or down since the last sync in `syncLog`.
 - **Files modified**
 - The PR link and whether it is ready to merge or still a draft (and why)
 - The branch name and a reminder to run `./sync.sh` to restart local servers
