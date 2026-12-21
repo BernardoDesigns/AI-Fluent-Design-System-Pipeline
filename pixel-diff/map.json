@@ -1,0 +1,18 @@
+{
+  "figmaFile": "oodzXY4lwyWIu5qK05VTP7",
+  "threshold": 0.02,
+  "pairs": [
+    { "story": "ui-toolbar--floating", "figma": "4235:140", "name": "Toolbar / Floating" },
+    { "story": "ui-toolbar--attached", "figma": "4235:175", "name": "Toolbar / Attached" },
+    { "story": "ui-button--default", "args": "children:Label", "figma": "9:1068", "name": "Button / Primary" },
+    { "story": "ui-button--secondary", "args": "children:Label", "figma": "9:1064", "name": "Button / Secondary" },
+    { "story": "ui-button--outline", "args": "children:Label", "figma": "9:1070", "name": "Button / Outline" },
+    { "story": "ui-button--ghost", "args": "children:Label", "figma": "11:818", "name": "Button / Ghost" },
+    { "story": "ui-button--destructive", "args": "children:Label", "figma": "9:1067", "name": "Button / Destructive" },
+    { "story": "ui-badge--default", "args": "children:Label", "figma": "19:7020", "name": "Badge / Primary" },
+    { "story": "ui-badge--secondary", "args": "children:Label", "figma": "19:7012", "name": "Badge / Secondary" },
+    { "story": "ui-badge--outline", "args": "children:Label", "figma": "19:7092", "name": "Badge / Outline" },
+    { "story": "ui-badge--ghost", "args": "children:Label", "figma": "19:7068", "name": "Badge / Ghost" },
+    { "story": "ui-badge--destructive", "args": "children:Label", "figma": "19:7044", "name": "Badge / Destructive" }
+  ]
+}
