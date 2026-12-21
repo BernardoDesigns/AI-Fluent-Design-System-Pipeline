@@ -22,6 +22,8 @@ Figma file: `oodzXY4lwyWIu5qK05VTP7` (Bernardo Designs System).
 
 ## Status today
 
-- TODO: Most pages and layers predate these rules. Rename them during the clean-file handoff, or page by page alongside the hacks migration?
+- Pages are marked (Dec 21). `✅` means the component ships in code (`src/components/ui/`) or the page is a synced foundation (Typography, Buttons, Icons, Shadows, Colors). Everything else is `🚧`, including Screen examples and Marketing example. Thumbnail, About, Changelog, the `---` dividers and Internal Components carry no marker. When a component lands in code and Bernardo approves it, flip its page to `✅`.
+- Tools that find pages by name (the `/sync` spacing check) ignore the marker.
+- TODO: Layers and internal parts still predate the naming rules. Rename them during the clean-file handoff, or page by page?
 - TODO: Run B (2026-12-21) found no floating toolbar surface. Should a Toolbar container (pill, card surface, shadow) join the library, or should toolbars use Popover content?
 - TODO: Run B (2026-12-21) found no selected or editing state for a content block. Is that a library component, or does it belong to the CMS product only?
