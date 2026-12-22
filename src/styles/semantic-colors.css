@@ -40,6 +40,10 @@
   --sidebar-accent-foreground: #171717;  /* Text on sidebar accent */
   --sidebar-border: #E5E5E5;         /* Sidebar border color */
   --sidebar-ring: #D4D4D4;           /* Sidebar focus ring */
+
+  /* Ghost */
+  --ghost-foreground: #404040;       /* Text on ghost controls */
+  --ghost-hover: #0000000D;          /* Hover fill for ghost controls */
 }
 
 /* -------------------------
@@ -82,4 +86,8 @@
   --sidebar-accent-foreground: #F5F5F5;  /* Text on sidebar accent */
   --sidebar-border: #262626;         /* Sidebar border color */
   --sidebar-ring: #404040;           /* Sidebar focus ring */
+
+  /* Ghost */
+  --ghost-foreground: #E5E5E5;       /* Text on ghost controls */
+  --ghost-hover: #FFFFFF1A;          /* Hover fill for ghost controls */
 }

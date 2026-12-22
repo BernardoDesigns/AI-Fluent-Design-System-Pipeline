@@ -1,7 +1,7 @@
 {
   "$schema": "design-map-v1",
   "version": "1.0.0",
-  "lastSynced": "2026-12-21T15:48:07Z",
+  "lastSynced": "2026-12-22T14:27:28Z",
   "lastSyncDirection": "figma-to-code",
 
   "meta": {
@@ -409,13 +409,12 @@
           "figmaVariableId": "VariableID:643:77308",
           "figmaName": "unofficial/ghost foreground",
           "resolvedType": "COLOR",
-          "codeToken": null,
-          "tailwindKey": null,
+          "codeToken": "--ghost-foreground",
+          "tailwindKey": "ghost-foreground",
           "values": { "light": "#404040", "dark": "#E5E5E5" },
           "aliasOf": "brand-neutrals/700",
           "aliasTargets": { "light": { "id": "VariableID:1699:10", "name": "brand-neutrals/700", "chain": [ { "id": "VariableID:1699:10", "name": "brand-neutrals/700" }, { "id": "VariableID:6:108", "name": "neutral/700" } ] }, "dark": { "id": "VariableID:1699:5", "name": "brand-neutrals/200", "chain": [ { "id": "VariableID:1699:5", "name": "brand-neutrals/200" }, { "id": "VariableID:6:103", "name": "neutral/200" } ] } },
-          "description": null,
-          "status": "new-unreviewed"
+          "description": "Text on ghost controls"
         },
         "unofficial/ghost": {
           "figmaVariableId": "VariableID:653:37621",
@@ -433,13 +432,12 @@
           "figmaVariableId": "VariableID:625:31108",
           "figmaName": "unofficial/ghost hover",
           "resolvedType": "COLOR",
-          "codeToken": null,
-          "tailwindKey": null,
+          "codeToken": "--ghost-hover",
+          "tailwindKey": "ghost-hover",
           "values": { "light": "#0000000D", "dark": "#FFFFFF1A" },
           "aliasOf": "black/alpha-5",
           "aliasTargets": { "light": { "id": "VariableID:1699:11750", "name": "black/alpha-5", "chain": [ { "id": "VariableID:1699:11750", "name": "black/alpha-5" } ] }, "dark": { "id": "VariableID:1699:11726", "name": "white/alpha-10", "chain": [ { "id": "VariableID:1699:11726", "name": "white/alpha-10" } ] } },
-          "description": null,
-          "status": "new-unreviewed"
+          "description": "Hover fill for ghost controls"
         },
         "unofficial/primary-hover": {
           "figmaVariableId": "VariableID:619:32541",
@@ -2869,6 +2867,17 @@
       ],
       "componentsChanged": [],
       "notes": "File guard passed: live file oodzXY4lwyWIu5qK05VTP7, read through the claude.ai Figma connector (same official Figma MCP server; plugin_figma connection was not loaded). Matched on figmaVariableId across 5 mapped collections (200 variables, no truncation, no multi-mode chain hops). Value changes: 10 token-modes. font-family-sans SF Pro Rounded > Source Sans 3, cascading through aliases to font-family-headings and heading-1..4/font-family. heading-1..4/weight Semibold > SemiBold (Figma style name for Source Sans 3): same weight, 600. weightMap gained \"SemiBold\": \"600\" so both spellings resolve; typography.css heading weights already 600, unchanged. fontConfig.sans moved from system font to google-fonts (400, 600), which layout.tsx and preview-head.html already load. typography.css --font-family-sans updated. Binding changes: 0. Renames: 0. NEW: 0. MISSING: 0. Spacing check (flag only, first recorded run): 241 breaks across 50 component pages, 282 pairs checked."
+    },
+    {
+      "timestamp": "2026-12-22T14:27:28Z",
+      "direction": "figma-to-code",
+      "action": "native-sync",
+      "tokensChanged": [
+        "unofficial/ghost-hover",
+        "unofficial/ghost-foreground"
+      ],
+      "componentsChanged": [],
+      "notes": "File guard passed on every call: live file oodzXY4lwyWIu5qK05VTP7, read-only, through the claude.ai Figma connector (plugin_figma connection was not loaded; owner approved the connector for this run only, Dec 22). Matched on figmaVariableId across 5 mapped collections (200 variables, no multi-mode chain hops). Owner approved 2 colors that were new-unreviewed: unofficial/ghost-hover shipped as --ghost-hover (light #0000000D, dark #FFFFFF1A) and unofficial/ghost-foreground as --ghost-foreground (light #404040, dark #E5E5E5), values read fresh from Figma; codeToken, tailwindKey and description set, written to semantic-colors.css. Value changes to existing tokens: 0. Binding changes: 0. Renames: 0. NEW: 0. MISSING: 0. No components changed. Spacing check (flag only): 1 break across 51 component pages, 18 pairs checked (last run 241 of 282, before hairline grids and controls were exempted)."
     }
   ]
 }
