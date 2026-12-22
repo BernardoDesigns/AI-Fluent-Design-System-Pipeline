@@ -20,3 +20,5 @@ Figma file: `oodzXY4lwyWIu5qK05VTP7` (Bernardo Designs System).
 - TODO: Layers and internal parts still predate the naming rules. Rename them during the clean-file handoff, or page by page?
 - Toolbar (ruling Dec 21): a row of related controls is the `Toolbar` component (page `Toolbar`, `toolbar.tsx`), never Popover content. `Style=Floating` sits over content, `Style=Attached` sits on top of a panel. Fill it with Small ghost Toggle Icon Buttons and vertical Separators.
 - Selected surface (ruling Dec 21): a picked or editing block is a `Card` with `Selected?=Yes` (`selected` in code), a 2px `focus/ring` outline. Product-only details, such as an edit icon, stay in the product.
+- TODO: Toggle Icon Button calls its properties `Active?` and `State`, not the code props. Should new components copy the code props or the library's older words?
+- TODO: Toggle Icon Button has no hover variant and its focus ring looks faint in dark mode. Should both change?

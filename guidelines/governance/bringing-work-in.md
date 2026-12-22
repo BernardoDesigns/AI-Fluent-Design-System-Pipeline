@@ -2,7 +2,7 @@
 
 How anything made outside the system becomes part of it: a Figma sketch or prototype, a prototype built in Claude Code, or something from v0, Figma Make or Cursor. Most of it carries raw values and its own prop names. There are two lanes. Pick the lane before you change anything.
 
-This path is designed but untested. The first real run is Run A in [evals/prompts.md](../evals/prompts.md).
+Lane 1 has had one practice run, on a drawing with no code (Dec 22, Run A in [evals/prompts.md](../evals/prompts.md)). Outside code and lane 2 are untested.
 
 ## Pick the lane
 
@@ -46,3 +46,5 @@ If you are not sure, start in lane 1. Anything that does not fit goes to lane 2 
 
 - TODO: `design-map.json` has no `candidate` status and no `origin` field for components today (its statuses are `synced`, `figma-only`, `code-only` and `drift`). Should both be added to the schema before the first run, and who adds them, since only `/sync` edits the map?
 - TODO: Who sits in the design crit, and where is its decision recorded?
+- TODO: How far can a value be from its token and still count as close? In the first run a 7px padding became 8 when 6 was as near, and a blue surface mapped to white by role.
+- TODO: Who decides the states a drawing leaves out (hover, focus, disabled, dark)? The first run took them from the existing parts.
