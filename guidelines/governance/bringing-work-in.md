@@ -1,8 +1,19 @@
 # Bringing outside work in
 
-How anything made outside the system becomes part of it: a Figma sketch or prototype, a prototype built in Claude Code, or something from v0, Figma Make or Cursor. Most of it carries raw values and its own prop names. There are two lanes. Pick the lane before you change anything.
+How anything made outside the system becomes part of it: a Figma sketch or prototype, a prototype built in Claude Code, or something from v0, Figma Make or Cursor. Most of it carries raw values and its own prop names. Check first whether the system already has it. If not, there are two lanes. Pick the lane before you change anything.
 
 Lane 1 has had one practice run, on a drawing with no code (Dec 22, Run A in [evals/prompts.md](../evals/prompts.md)). Outside code and lane 2 are untested.
+
+## First: do we already have it?
+
+Look for a component that does the same job, in the Figma library and in `src/components/ui/`. Compare the job, not the look.
+
+- **Same job, different look:** use ours and stop. Do not build a second component for one job. Record the match in the mapping and show Bernardo.
+- **Same job, but ours can't do something it needs:** ask Bernardo whether to extend ours. Do not add a slot, prop or variant without his yes (see [agent-permissions.md](agent-permissions.md)).
+- **Something only one product needs:** the product builds it from our tokens, and it stays out of the system. Example: the pencil dot that marks edit mode in the page editor.
+- **Nothing does this job:** pick a lane.
+
+Ruling Dec 22: a floating format bar that Claude drew elsewhere was turned away, because `Toolbar` already does its job.
 
 ## Pick the lane
 
