@@ -44,6 +44,9 @@
   /* Ghost */
   --ghost-foreground: #404040;       /* Text on ghost controls */
   --ghost-hover: #0000000D;          /* Hover fill for ghost controls */
+
+  /* Outline */
+  --outline-active: #0000000D;       /* Hover and pressed fill for outlined controls */
 }
 
 /* -------------------------
@@ -90,4 +93,7 @@
   /* Ghost */
   --ghost-foreground: #E5E5E5;       /* Text on ghost controls */
   --ghost-hover: #FFFFFF1A;          /* Hover fill for ghost controls */
+
+  /* Outline */
+  --outline-active: #FFFFFF26;       /* Hover and pressed fill for outlined controls */
 }
