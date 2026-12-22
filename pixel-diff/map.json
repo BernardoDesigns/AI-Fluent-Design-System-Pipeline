@@ -13,6 +13,8 @@
     { "story": "ui-badge--secondary", "args": "children:Label", "figma": "19:7012", "name": "Badge / Secondary" },
     { "story": "ui-badge--outline", "args": "children:Label", "figma": "19:7092", "name": "Badge / Outline" },
     { "story": "ui-badge--ghost", "args": "children:Label", "figma": "19:7068", "name": "Badge / Ghost" },
-    { "story": "ui-badge--destructive", "args": "children:Label", "figma": "19:7044", "name": "Badge / Destructive" }
+    { "story": "ui-badge--destructive", "args": "children:Label", "figma": "19:7044", "name": "Badge / Destructive" },
+    { "story": "ui-star-rating--default", "figma": "4265:234", "name": "Star Rating / Default" },
+    { "story": "ui-star-rating--read-only", "figma": "4265:552", "name": "Star Rating / Read only" }
   ]
 }
