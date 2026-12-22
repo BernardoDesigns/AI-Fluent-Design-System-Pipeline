@@ -109,6 +109,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/u
 npm install
 npm run dev          # http://localhost:3000
 npm run storybook    # http://localhost:6006 (also serves the MCP at /mcp)
+# Switch Storybook between light and dark with the theme button in its toolbar.
 ```
 
 Start each in its own terminal tab, then launch Claude Code from the repo root so it picks up `.mcp.json`. `./sync.sh` is an alternative to `npm run dev` that clears the Next.js cache first.
