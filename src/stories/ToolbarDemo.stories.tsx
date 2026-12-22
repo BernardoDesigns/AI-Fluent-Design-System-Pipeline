@@ -7,10 +7,12 @@ import {
   Link,
   List,
   Quote,
+  RemoveFormatting,
 } from "lucide-react";
 
 import {
   Toolbar,
+  ToolbarButton,
   ToolbarSeparator,
   ToolbarToggleGroup,
   ToolbarToggleItem,
@@ -82,4 +84,29 @@ export const Floating: Story = {
 
 export const Attached: Story = {
   args: { variant: "attached" },
+};
+
+// ─── With an action (ToolbarButton does something once, so it never stays on) ─
+
+export const WithAction: Story = {
+  render: (args) => (
+    <Toolbar {...args}>
+      <ToolbarToggleGroup
+        type="multiple"
+        defaultValue={["bold"]}
+        aria-label="Text style"
+      >
+        <ToolbarToggleItem value="bold" aria-label="Bold">
+          <Bold />
+        </ToolbarToggleItem>
+        <ToolbarToggleItem value="italic" aria-label="Italic">
+          <Italic />
+        </ToolbarToggleItem>
+      </ToolbarToggleGroup>
+      <ToolbarSeparator />
+      <ToolbarButton aria-label="Clear formatting">
+        <RemoveFormatting />
+      </ToolbarButton>
+    </Toolbar>
+  ),
 };
