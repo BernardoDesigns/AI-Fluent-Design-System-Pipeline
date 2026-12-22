@@ -2,7 +2,7 @@
 
 How anything made outside the system becomes part of it: a Figma sketch or prototype, a prototype built in Claude Code, or something from v0, Figma Make or Cursor. Most of it carries raw values and its own prop names. Check first whether the system already has it. If not, there are two lanes. Pick the lane before you change anything.
 
-Lane 1 has had one practice run, on a drawing with no code (Dec 22, Run A in [evals/prompts.md](../evals/prompts.md)). Outside code and lane 2 are untested.
+Lane 1 has had two builds, both on Dec 22 (Run A in [evals/prompts.md](../evals/prompts.md)): a drawing with no code, and a working coded component (Star Rating). In both, an agent on this project supplied or knew the subject, so a part from someone else is still untested. So is lane 2.
 
 ## First: do we already have it?
 

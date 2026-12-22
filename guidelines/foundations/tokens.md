@@ -44,6 +44,7 @@ Structures in use today (Dec 20):
 
 - TODO: Components still use Tailwind numeric classes (`px-4`, `h-9`) that match these tokens by value. Should components switch to the tokens (for example `px-(--spacing-control-inset-x)`), and when?
 - TODO: May a component bind to a plain spacing step such as `--spacing-xs` when no structure token fits, for example the padding of a toolbar?
+- TODO: Icon sizes (16, 24, 32) and the 50% disabled opacity have no tokens. Components use plain values by convention. Should either become a token?
 - TODO: Shadows exist as Figma styles but not in `src/styles/` or `design-map.json`. Where should they live, and which level does a floating bar use?
 - Ghost controls (Ghost Button, Ghost Toggle, Toolbar items) use `ghost-hover` for hover and pressed fills, and Ghost Button labels use `ghost-foreground`. Do not use `muted` for these: in dark mode it equals `--card` and `--popover`, so the fill does not show.
 - Outlined Toggles use `outline-active` for hover and pressed fills, for the same reason.
