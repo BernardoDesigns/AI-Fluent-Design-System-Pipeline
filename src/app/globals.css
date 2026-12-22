@@ -52,6 +52,7 @@
   --color-card: var(--card);
   --color-ghost-foreground: var(--ghost-foreground);
   --color-ghost-hover: var(--ghost-hover);
+  --color-outline-active: var(--outline-active);
 }
 
 @layer base {

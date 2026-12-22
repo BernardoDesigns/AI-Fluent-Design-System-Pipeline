@@ -46,7 +46,7 @@ Structures in use today (Dec 20):
 - TODO: May a component bind to a plain spacing step such as `--spacing-xs` when no structure token fits, for example the padding of a toolbar?
 - TODO: Shadows exist as Figma styles but not in `src/styles/` or `design-map.json`. Where should they live, and which level does a floating bar use?
 - Ghost controls (Ghost Button, Ghost Toggle, Toolbar items) use `ghost-hover` for hover and pressed fills, and Ghost Button labels use `ghost-foreground`. Do not use `muted` for these: in dark mode it equals `--card` and `--popover`, so the fill does not show.
-- TODO: `unofficial/outline active` is not in code yet, so an Outlined Toggle's pressed and hover fill is still `bg-muted`, with the same dark mode problem on a card or popover. When does the token get its review and sync?
+- Outlined Toggles use `outline-active` for hover and pressed fills, for the same reason.
 - The `hacks to fit scale` group is gone (all 9 removed Dec 20). If a value has no token, raise it with Bernardo; do not bind to the absolute scale.
 
 ## Inside vs outside
