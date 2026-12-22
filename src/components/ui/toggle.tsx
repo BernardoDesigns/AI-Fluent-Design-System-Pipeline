@@ -11,17 +11,20 @@ import { cn } from "@/lib/utils"
 // (3, 5.5, 7.5, 9.5). Inline padding: 2xs, control/inset-x-tight-sm, xs, sm.
 // Icon-only toggles are square: control/icon-inset-sm (7) on Small and
 // control/icon-inset (10) on Large, inside the same 24/32/36/40 heights.
-// On state uses bg-muted until the unofficial/outline active and
-// unofficial/ghost hover colors are reviewed into code.
+// Ghost hover and on use unofficial/ghost hover, which is see-through, so it
+// shows on any surface. Outlined still uses bg-muted until unofficial/outline
+// active is reviewed into code.
 const toggleVariants = cva(
-  "group/toggle inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-sm font-medium whitespace-nowrap text-foreground transition-all outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[state=on]:bg-muted dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/toggle inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-sm font-medium whitespace-nowrap text-foreground transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         // Figma Skin=Ghost
-        default: "bg-transparent",
+        default:
+          "bg-transparent hover:bg-ghost-hover data-[state=on]:bg-ghost-hover",
         // Figma Skin=Outlined
-        outline: "border-border bg-transparent dark:border-input",
+        outline:
+          "border-border bg-transparent hover:bg-muted data-[state=on]:bg-muted dark:border-input",
       },
       size: {
         // Mini: 24 high, py 3 (control/inset-y-xs), px 4 (2xs), gap 4, radius 4 (control-xs)
