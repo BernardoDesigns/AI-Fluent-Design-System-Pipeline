@@ -1,6 +1,6 @@
 ---
 description: Full Figma-to-code token sync over the native Figma MCP. Matches on variable ID, diffs alias bindings, surfaces new variables, flags inside-vs-outside spacing breaks. Creates branch, commits, pushes and opens the PR.
-allowed-tools: Bash(git:*), Bash(gh:*), Bash(bash .github/atelier/pr-paperwork.sh:*), Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__use_figma
+allowed-tools: Bash(git:*), Bash(gh:*), Bash(bash .github/atelier/pr-paperwork.sh:*), Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__use_figma, mcp__claude_ai_Figma__use_figma
 ---
 
 # Design System Sync (native MCP)
@@ -11,11 +11,18 @@ Load the `figma:figma-use` skill before the first `use_figma` call.
 
 ## Pre-flight
 
+0. **Pick the connection.** Two connections reach the same official Figma server (`mcp.figma.com`), and either is fine (ruling Dec 22):
+   - the Figma plugin, `plugin:figma:figma`. Use it when it's connected.
+   - the claude.ai Figma connector. Use it when the plugin isn't connected.
+
+   Pick one and use it for the whole run. Name it in the `syncLog` notes. Never use any other Figma connection, such as the Figma Console MCP or the Desktop Bridge.
+
 1. **File guard.** Run one read-only `use_figma` call with `fileKey: "oodzXY4lwyWIu5qK05VTP7"` that returns `figma.fileKey`.
    - It must equal `oodzXY4lwyWIu5qK05VTP7` (live Bernardo Designs System) AND match `meta.figmaFileKey` in design-map.json.
    - If it returns `73hToYOQf1TRgE3sRDq6f0` (scratch copy), anything else, or null: **STOP** and tell me which key came back. Do not sync.
    - Don't use `figma.root.name` as the check. It returns `"Document"`, not the file title.
-   - If the tool is unavailable or the call errors: STOP and tell me to reconnect the Figma MCP (`/mcp`). No fallback to any other Figma connection.
+   - If neither connection is available: STOP and tell me to reconnect the Figma MCP (`/mcp`).
+   - If the call errors: STOP and tell me the error. Don't switch connections mid-run.
 
 2. Make sure we are on the `main` branch with a clean working tree. If there are uncommitted changes, stop and ask me what to do.
 
@@ -191,7 +198,7 @@ Otherwise, switch to a new branch named `design-system-update/token-sync-{today'
 
 Apply the changes:
 
-- design-map.json: `figmaName` updates, `values`, `aliasOf`, `aliasTargets`, draft NEW entries, `lastSynced` (ISO timestamp), `lastSyncDirection: "figma-to-code"`, and append a `syncLog` entry (`timestamp`, `direction`, `action: "native-sync"`, `tokensChanged`, `componentsChanged`, `notes` including binding changes, NEW and MISSING counts, and the spacing check break count).
+- design-map.json: `figmaName` updates, `values`, `aliasOf`, `aliasTargets`, draft NEW entries, `lastSynced` (ISO timestamp), `lastSyncDirection: "figma-to-code"`, and append a `syncLog` entry (`timestamp`, `direction`, `action: "native-sync"`, `tokensChanged`, `componentsChanged`, `notes` including the Figma connection used, binding changes, NEW and MISSING counts, and the spacing check break count).
 - Code files: only for matched tokens whose resolved value changed.
 - For any font-family changes, read the `fontConfig.fonts` section and follow every `syncTarget` for each changed font.
 
