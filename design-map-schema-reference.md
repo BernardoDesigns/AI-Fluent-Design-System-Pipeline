@@ -192,7 +192,7 @@ Used for audit trail and drift detection.
 
 ## How Claude Code Uses This File
 
-All Figma access goes through the native Figma MCP (`plugin:figma:figma`), using the `use_figma` tool (Plugin API scripts). Every call first checks `figma.fileKey` against `meta.figmaFileKey` and stops on any other key.
+All Figma access goes through the native Figma MCP (`plugin:figma:figma`), using the `use_figma` tool (Plugin API scripts). `/sync` may use the claude.ai Figma connector instead when the plugin isn't connected; both reach the same official server. Every call first checks `figma.fileKey` against `meta.figmaFileKey` and stops on any other key.
 
 **Reading (Figma to Code):** `/sync` runs read-only `use_figma` scripts over each mapped collection (`getVariableCollectionByIdAsync`, `getVariableByIdAsync`), pairs each variable to its map entry by `figmaVariableId`, reads `codeToken` and `tailwindKey`, and generates CSS/Tailwind output. Alias bindings are read from the raw `valuesByMode` and stored in `aliasTargets`, not flattened.
 
