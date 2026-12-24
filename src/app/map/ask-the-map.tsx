@@ -76,6 +76,14 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
   const [step, setStep] = useState(0);
   const theme = useHostTheme(embed);
   const root = useRef<HTMLDivElement>(null);
+  // Opened on its own instead of inside a frame, the widget has no host
+  // ground to sit on, so it paints the matching one and adds page margins.
+  const [alone, setAlone] = useState(false);
+  useEffect(() => {
+    // Read once on mount: the window only exists in the browser.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (embed) setAlone(window.parent === window);
+  }, [embed]);
 
   // Tell the host how tall the widget is, now and after every change.
   useEffect(() => {
@@ -114,7 +122,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
   return (
     <div
       ref={root}
-      className={`${styles.page} ${embed ? styles.embed : ""}`}
+      className={`${styles.page} ${embed ? styles.embed : ""} ${alone ? styles.alone : ""}`}
       data-theme={embed ? theme : undefined}
     >
       {/* Figtree, the diagram's typeface, straight from Google Fonts. Not next/font: the widget runs in a
