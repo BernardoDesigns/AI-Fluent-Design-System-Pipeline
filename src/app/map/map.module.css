@@ -1,0 +1,416 @@
+/*
+ * Ask the map wears the pipeline diagram's own look: dark board, Figtree,
+ * #333 card outlines and one dot color per station.
+ *
+ * It is NOT bound to the design system's tokens, on purpose (Bernardo's
+ * ruling, Dec 24 2026): this page explains the pipeline, it is not a product
+ * of it, so a token sync must never change how it looks. Do not swap these
+ * values for semantic tokens or src/components/ui parts.
+ */
+body:has(.page) {
+  background: #0f0f0f;
+}
+
+.page {
+  --board: #0f0f0f;
+  --card: #1c1c1c;
+  --raised: #262626;
+  --line: #333333;
+  --text: #f5f5f5;
+  --soft: #c4c4c4;
+  --quiet: #a3a3a3;
+  min-height: 100vh;
+  background: var(--board);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.shell {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+}
+
+.lede {
+  margin: 8px 0 0;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--soft);
+}
+
+.layout {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .withList {
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.questions .eyebrow {
+  padding-bottom: 4px;
+}
+
+.page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.page button:focus-visible,
+.mapScroll:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.question {
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.question[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--board);
+}
+
+.panel {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.answer {
+  margin: 0;
+  font-size: 21px;
+  line-height: 32px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chips,
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--raised);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.primary {
+  border: 1.5px solid var(--text);
+  background: var(--text);
+  color: var(--board);
+  font-weight: 700;
+}
+
+.secondary {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.secondary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.walkHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.next {
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+/* Each stop is a 44px tall target holding a 4px bar. */
+.stops {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.stops li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.stop {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  box-sizing: border-box;
+}
+
+.stop span {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.stop[data-state="done"] span {
+  background: #8a8a8a;
+}
+
+.station {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stationName {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+}
+
+.stationName .dot {
+  width: 14px;
+  height: 14px;
+}
+
+.role {
+  margin: 0;
+  font-size: 15px;
+  color: var(--quiet);
+}
+
+.body {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: #e5e5e5;
+}
+
+.hand {
+  border-radius: 10px;
+  background: var(--raised);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hand p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.mapHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.mapTitle {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+/* The map keeps its real size and scrolls sideways on a narrow screen:
+   shrinking it would make the station names unreadable. */
+.mapScroll {
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.map {
+  position: relative;
+}
+
+.edge {
+  position: absolute;
+  background: var(--line);
+}
+
+.edge[data-lit="true"] {
+  background: var(--text);
+}
+
+.node {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1.5px solid #2a2a2a;
+  background: #161616;
+  color: #8a8a8a;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.node .dot {
+  width: 8px;
+  height: 8px;
+  background: #5c5c5c;
+}
+
+.node[data-lit="true"] {
+  border-color: #8a8a8a;
+  background: var(--raised);
+  color: var(--text);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.footer {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .question:not([aria-pressed="true"]):hover,
+  .secondary:not(:disabled):hover {
+    background: var(--raised);
+  }
+
+  .primary:hover {
+    background: #d4d4d4;
+    border-color: #d4d4d4;
+  }
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 32px 16px 48px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .answer {
+    font-size: 19px;
+    line-height: 30px;
+  }
+}

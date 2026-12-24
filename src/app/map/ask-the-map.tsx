@@ -1,16 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Hand, Map as MapIcon, Moon, Route, Sun } from "lucide-react";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
-} from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-
+import styles from "./map.module.css";
 import {
   COL_PITCH, EDGES, MAP_H, MAP_W, NODE_H, NODE_W, QUESTIONS, ROW_PITCH, STATIONS,
   type EdgeId, type StationId,
@@ -18,9 +10,10 @@ import {
 
 type View = "answer" | "walk" | "map";
 
-export function AskTheMap() {
-  // The pipeline diagram is a dark board, so the page opens dark.
-  const [dark, setDark] = useState(true);
+// This page wears the pipeline diagram's look and uses plain elements with its
+// own stylesheet, not src/components/ui. See the note at the top of
+// map.module.css for why.
+export function AskTheMap({ fontClassName }: { fontClassName: string }) {
   const [picked, setPicked] = useState(0);
   const [view, setView] = useState<View>("answer");
   const [step, setStep] = useState(0);
@@ -39,217 +32,205 @@ export function AskTheMap() {
     setStep(0);
   }
 
+  function walk() {
+    setStep(0);
+    setView("walk");
+  }
+
   return (
-    <div className={cn(dark && "dark")}>
-      <div className="min-h-screen bg-background text-foreground">
-        <header className="border-b">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-8">
-            <div>
-              <h1 className="font-sans text-2xl font-bold tracking-tight">Ask the map</h1>
-              <p className="mt-1 font-serif text-sm text-muted-foreground">
-                Start from a question. The pipeline answers in three sentences, then walks you
-                through it or shows you where it sits.
-              </p>
-            </div>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => setDark((d) => !d)}
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {dark ? <Sun /> : <Moon />}
-            </Button>
-          </div>
+    <div className={`${styles.page} ${fontClassName}`}>
+      <div className={styles.shell}>
+        <header>
+          <h1 className={styles.title}>Ask the map</h1>
+          <p className={styles.lede}>
+            Start from a question. The pipeline answers in three sentences, then walks you
+            through it or shows you where it sits.
+          </p>
         </header>
 
-        <main
-          className={cn(
-            "mx-auto grid max-w-6xl gap-8 px-6 py-10",
-            view !== "map" && "xl:grid-cols-[22rem_1fr]",
-          )}
-        >
+        <main className={`${styles.layout} ${view !== "map" ? styles.withList : ""}`}>
           {view !== "map" && (
-            <nav aria-label="Questions" className="flex flex-col gap-2">
-              <h2 className="mb-2 font-sans text-sm font-semibold text-muted-foreground">
-                What do you want to know?
-              </h2>
+            <nav aria-label="Questions" className={styles.questions}>
+              <h2 className={styles.eyebrow}>What do you want to know?</h2>
               {QUESTIONS.map((q, i) => (
-                <Button
+                <button
                   key={q.label}
-                  variant={i === picked ? "default" : "outline"}
-                  size="lg"
+                  type="button"
+                  className={styles.question}
                   aria-pressed={i === picked}
                   onClick={() => pick(i)}
-                  className="h-auto min-h-12 justify-start py-3 text-left whitespace-normal"
                 >
                   {q.label}
-                </Button>
+                </button>
               ))}
             </nav>
           )}
 
           {view === "answer" && (
-            <Card>
-              <CardHeader>
-                <CardDescription>The short answer</CardDescription>
-                <CardTitle className="font-sans text-lg">{question.label}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-6">
-                <p className="font-serif text-lg leading-8">{question.answer}</p>
-                <div className="flex flex-col gap-3">
-                  <h3 className="font-sans text-sm font-semibold text-muted-foreground">
-                    The path it takes
-                  </h3>
-                  <ol className="flex flex-wrap gap-2">
-                    {question.steps.map((id, i) => (
-                      <li key={id}>
-                        <Badge variant="outline">
-                          {i + 1}. {STATIONS[id].name}
-                        </Badge>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </CardContent>
-              <CardFooter className="flex-wrap gap-2 pb-6">
-                <Button size="lg" onClick={() => { setStep(0); setView("walk"); }}>
-                  <Route /> Walk me through it
-                </Button>
-                <Button size="lg" variant="outline" onClick={() => setView("map")}>
-                  <MapIcon /> Show it on the full map
-                </Button>
-              </CardFooter>
-            </Card>
-          )}
-
-          {view === "walk" && (
-            <Card>
-              <CardHeader>
-                <CardDescription>
-                  Stop {step + 1} of {question.steps.length}
-                  {last ? ". Last stop" : `. Next: ${STATIONS[question.steps[step + 1]].name}`}
-                </CardDescription>
-                <CardTitle className="font-sans text-2xl">{station.name}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-6">
-                <ol className="flex flex-wrap gap-2" aria-label="Stops on this path">
+            <section className={styles.panel} aria-label="The short answer">
+              <h2 className={styles.eyebrow}>The short answer</h2>
+              <p className={styles.answer}>{question.answer}</p>
+              <div className={styles.group}>
+                <h3 className={styles.eyebrow}>The path it takes</h3>
+                <ol className={styles.chips}>
                   {question.steps.map((id, i) => (
-                    <li key={id}>
-                      <Button
-                        size="icon-lg"
-                        variant={i === step ? "default" : i < step ? "secondary" : "outline"}
-                        aria-current={i === step ? "step" : undefined}
-                        aria-label={`Stop ${i + 1}, ${STATIONS[id].name}`}
-                        onClick={() => setStep(i)}
-                      >
-                        {i + 1}
-                      </Button>
+                    <li key={id} className={styles.chip}>
+                      <span
+                        aria-hidden="true"
+                        className={styles.dot}
+                        style={{ background: STATIONS[id].color }}
+                      />
+                      {i + 1}. {STATIONS[id].name}
                     </li>
                   ))}
                 </ol>
-                <div aria-live="polite" className="flex flex-col gap-2">
-                  <p className="text-sm text-muted-foreground">{station.role}</p>
-                  <p className="font-serif text-lg leading-8">{words.body}</p>
-                </div>
-                <Alert>
-                  <Hand />
-                  <AlertTitle>Your hand on it</AlertTitle>
-                  <AlertDescription className="font-serif">{words.you}</AlertDescription>
-                </Alert>
-              </CardContent>
-              <CardFooter className="flex-wrap justify-between gap-2 pb-6">
-                <Button size="lg" variant="ghost" onClick={() => setView("answer")}>
+              </div>
+              <div className={styles.actions}>
+                <button type="button" className={styles.primary} onClick={walk}>
+                  Walk me through it
+                </button>
+                <button type="button" className={styles.secondary} onClick={() => setView("map")}>
+                  Show it on the full map
+                </button>
+              </div>
+            </section>
+          )}
+
+          {view === "walk" && (
+            <section className={styles.panel} aria-label="Walk-through">
+              <div className={styles.walkHead}>
+                <h2 className={styles.eyebrow}>
+                  Stop {step + 1} of {question.steps.length}
+                </h2>
+                <span className={styles.next}>
+                  {last ? "Last stop" : `Next: ${STATIONS[question.steps[step + 1]].name}`}
+                </span>
+              </div>
+              <ol className={styles.stops} aria-label="Stops on this path">
+                {question.steps.map((id, i) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      className={styles.stop}
+                      data-state={i < step ? "done" : i === step ? "current" : "todo"}
+                      aria-current={i === step ? "step" : undefined}
+                      aria-label={`Stop ${i + 1}, ${STATIONS[id].name}`}
+                      onClick={() => setStep(i)}
+                    >
+                      <span style={i === step ? { background: STATIONS[id].color } : undefined} />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <div className={styles.station} aria-live="polite">
+                <h3 className={styles.stationName}>
+                  <span
+                    aria-hidden="true"
+                    className={styles.dot}
+                    style={{ background: station.color }}
+                  />
+                  {station.name}
+                </h3>
+                <p className={styles.role}>{station.role}</p>
+                <p className={styles.body}>{words.body}</p>
+              </div>
+              <div className={styles.hand}>
+                <h3 className={styles.eyebrow}>Your hand on it</h3>
+                <p>{words.you}</p>
+              </div>
+              <div className={`${styles.actions} ${styles.spread}`}>
+                <button type="button" className={styles.secondary} onClick={() => setView("answer")}>
                   Back to the answer
-                </Button>
-                <div className="flex gap-2">
-                  <Button
-                    size="lg"
-                    variant="outline"
+                </button>
+                <div className={styles.actions}>
+                  <button
+                    type="button"
+                    className={styles.secondary}
                     disabled={step === 0}
                     onClick={() => setStep((s) => Math.max(0, s - 1))}
                   >
-                    <ArrowLeft /> Back
-                  </Button>
+                    Back
+                  </button>
                   {last ? (
-                    <Button size="lg" onClick={() => setView("map")}>
-                      <MapIcon /> See it on the full map
-                    </Button>
+                    <button type="button" className={styles.primary} onClick={() => setView("map")}>
+                      See it on the full map
+                    </button>
                   ) : (
-                    <Button size="lg" onClick={() => setStep((s) => s + 1)}>
-                      Next stop <ArrowRight />
-                    </Button>
+                    <button type="button" className={styles.primary} onClick={() => setStep((s) => s + 1)}>
+                      Next stop
+                    </button>
                   )}
                 </div>
-              </CardFooter>
-            </Card>
+              </div>
+            </section>
           )}
 
           {view === "map" && (
-            <Card>
-              <CardHeader>
-                <CardDescription>
+            <section className={styles.panel} aria-label="The full map">
+              <div className={styles.mapHead}>
+                <h2 className={styles.mapTitle}>{question.label}</h2>
+                <span className={styles.next}>
                   {lit.size} of {Object.keys(STATIONS).length} stations on this path
-                </CardDescription>
-                <CardTitle className="font-sans text-lg">{question.label}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {/* The map keeps its real size and scrolls sideways on a narrow
-                    screen: shrinking it would make the station names unreadable. */}
-                <div
-                  className="overflow-x-auto py-1"
-                  tabIndex={0}
-                  role="group"
-                  aria-label="The full pipeline map, with this path lit"
-                >
-                  <div className="relative" style={{ width: MAP_W, height: MAP_H }}>
-                    {(Object.keys(EDGES) as EdgeId[]).flatMap((id) =>
-                      EDGES[id].map(([left, top, width, height], i) => (
+                </span>
+              </div>
+              <div
+                className={styles.mapScroll}
+                tabIndex={0}
+                role="group"
+                aria-label="The full pipeline map, with this path lit"
+              >
+                <div className={styles.map} style={{ width: MAP_W, height: MAP_H }}>
+                  {(Object.keys(EDGES) as EdgeId[]).flatMap((id) =>
+                    EDGES[id].map(([left, top, width, height], i) => (
+                      <span
+                        key={`${id}-${i}`}
+                        aria-hidden="true"
+                        className={styles.edge}
+                        data-lit={litEdges.has(id)}
+                        style={{ left, top, width, height }}
+                      />
+                    )),
+                  )}
+                  {(Object.keys(STATIONS) as StationId[]).map((id) => {
+                    const s = STATIONS[id];
+                    const on = lit.has(id);
+                    return (
+                      <div
+                        key={id}
+                        className={styles.node}
+                        data-lit={on}
+                        style={{
+                          left: s.col * COL_PITCH,
+                          top: s.row * ROW_PITCH,
+                          width: NODE_W,
+                          height: NODE_H,
+                        }}
+                      >
                         <span
-                          key={`${id}-${i}`}
                           aria-hidden="true"
-                          className={cn("absolute", litEdges.has(id) ? "bg-foreground" : "bg-border")}
-                          style={{ left, top, width, height }}
+                          className={styles.dot}
+                          style={on ? { background: s.color } : undefined}
                         />
-                      )),
-                    )}
-                    {(Object.keys(STATIONS) as StationId[]).map((id) => {
-                      const s = STATIONS[id];
-                      const on = lit.has(id);
-                      return (
-                        <Card
-                          key={id}
-                          size="sm"
-                          selected={on}
-                          className={cn(
-                            "absolute justify-center px-3 py-0 text-xs font-medium",
-                            !on && "text-muted-foreground",
-                          )}
-                          style={{
-                            left: s.col * COL_PITCH,
-                            top: s.row * ROW_PITCH,
-                            width: NODE_W,
-                            height: NODE_H,
-                          }}
-                        >
-                          {s.name}
-                          {on && <span className="sr-only"> (on this path)</span>}
-                        </Card>
-                      );
-                    })}
-                  </div>
+                        {s.name}
+                        {on && <span className={styles.srOnly}> (on this path)</span>}
+                      </div>
+                    );
+                  })}
                 </div>
-              </CardContent>
-              <CardFooter className="flex-wrap gap-2 pb-6">
-                <Button size="lg" onClick={() => { setStep(0); setView("walk"); }}>
-                  <Route /> Walk me through it
-                </Button>
-                <Button size="lg" variant="outline" onClick={() => setView("answer")}>
+              </div>
+              <div className={styles.actions}>
+                <button type="button" className={styles.primary} onClick={walk}>
+                  Walk me through it
+                </button>
+                <button type="button" className={styles.secondary} onClick={() => setView("answer")}>
                   Back to the answer
-                </Button>
-              </CardFooter>
-            </Card>
+                </button>
+              </div>
+            </section>
           )}
         </main>
+
+        <p className={styles.footer}>© 2026 Bellwether Designs. All rights reserved.</p>
       </div>
     </div>
   );

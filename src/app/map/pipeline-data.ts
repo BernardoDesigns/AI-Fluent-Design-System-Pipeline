@@ -12,6 +12,8 @@ export type Station = {
   body: string;
   /** What the person does at this stop. */
   you: string;
+  /** The station's dot color on the diagram. */
+  color: string;
   /** Cell on the untangled map: column 0 to 5, row 0 to 4. */
   col: number;
   row: number;
@@ -19,67 +21,67 @@ export type Station = {
 
 export const STATIONS: Record<StationId, Station> = {
   outside: {
-    name: "Outside Work", role: "Made outside the system",
+    color: "#f43f5e", name: "Outside Work", role: "Made outside the system",
     body: "Something made in Claude, v0, Figma Make or Cursor shows up at the door. The star rating came in this way.",
     you: "You decide it is worth bringing in.", col: 0, row: 0,
   },
   customs: {
-    name: "Customs Desk", role: "Lane 1. Run three times",
+    color: "#14b8a6", name: "Customs Desk", role: "Lane 1. Run three times",
     body: "First question: do we already have it? If so, use ours. If not, raw values are swapped for existing tokens by role.",
     you: "The swap happens once you approve it.", col: 0, row: 1,
   },
   figma: {
-    name: "Figma Desktop", role: "Designer. Source of truth",
+    color: "#ff3b1f", name: "Figma Desktop", role: "Designer. Source of truth",
     body: "A change in the Variables panel is the starting point. Nothing moves until a token is approved.",
     you: "You approve the token and run /sync.", col: 0, row: 2,
   },
   mcp: {
-    name: "Figma MCP Server", role: "Native. Two-way read and write",
+    color: "#a855f7", name: "Figma MCP Server", role: "Native. Two-way read and write",
     body: "/sync only reads the live file. Any writes go to a scratch file first.",
     you: "Nothing here. The live file changes only when you ask.", col: 1, row: 2,
   },
   code: {
-    name: "Claude Code", role: "The orchestrator",
+    color: "#f97316", name: "Claude Code", role: "The orchestrator",
     body: "It matches by variable ID, compares names, bindings and values, and flags spacing breaks.",
     you: "New variables wait as drafts until you approve them.", col: 2, row: 2,
   },
   pr: {
-    name: "Pull Request", role: "Opened by /sync as a draft",
+    color: "#facc15", name: "Pull Request", role: "Opened by /sync as a draft",
     body: "The paperwork is filled in and the request is assigned to you. It is marked ready once every check is green.",
     you: "You review it when it turns ready.", col: 3, row: 2,
   },
   gate: {
-    name: "The Gate", role: "GitHub. Protected main",
+    color: "#22c55e", name: "The Gate", role: "GitHub. Protected main",
     body: "Checks, paperwork and the token guard all have to pass before anything reaches main.",
     you: "You merge. Nobody else holds the key.", col: 4, row: 2,
   },
   demo: {
-    name: "Demo Page", role: "Vercel. Auto-deploy",
+    color: "#ffffff", name: "Demo Page", role: "Vercel. Auto-deploy",
     body: "Every pull request gets a preview. Main goes live as the demo page, with rollbacks.",
     you: "Nothing here. It ships on merge.", col: 5, row: 2,
   },
   map: {
-    name: "design-map.json", role: "Translation dictionary",
+    color: "#0ea5e9", name: "design-map.json", role: "Translation dictionary",
     body: "Claude Code reads it first to know which Figma collections to pull. On every sync that finds a change it writes the new values, aliases and a log entry back.",
     you: "Nothing here. The update rides in the same pull request you review.", col: 2, row: 1,
   },
   rules: {
-    name: "guidelines/", role: "The rule book",
+    color: "#38bdf8", name: "guidelines/", role: "The rule book",
     body: "Rules written as orders, with one owner per fact. Lessons from releases land here.",
     you: "You own what becomes a rule.", col: 2, row: 3,
   },
   story: {
-    name: "Storybook", role: "Component library",
+    color: "#ec4899", name: "Storybook", role: "Component library",
     body: "Every variant and state lives here, with a light and dark switch. Its screenshots feed the comparison.",
     you: "Nothing here. It serves what exists.", col: 3, row: 3,
   },
   diff: {
-    name: "Pixel Diff", role: "Run by hand. Flags, does not block",
+    color: "#84cc16", name: "Pixel Diff", role: "Run by hand. Flags, does not block",
     body: "Mapped stories are compared with their Figma frames. Anything over 2% off gets flagged.",
     you: "Eyes judge, diffs measure. You make the call.", col: 3, row: 4,
   },
   evals: {
-    name: "Release + Evals", role: "Run by hand. Baselines logged",
+    color: "#6366f1", name: "Release + Evals", role: "Run by hand. Baselines logged",
     body: "Versions, changelog and impact report. Test run results are logged against baselines.",
     you: "You decide the gaps still open.", col: 2, row: 4,
   },
