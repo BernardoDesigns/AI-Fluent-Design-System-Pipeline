@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
+// A second Vercel project serves this same repo as the pipeline map. It sets
+// PIPELINE_MAP_HOME=1, which sends its home page to /map. The demo project
+// leaves the variable unset, so its home page stays the component showcase.
+const mapIsHome = process.env.PIPELINE_MAP_HOME === "1";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return mapIsHome
+      ? [{ source: "/", destination: "/map", permanent: false }]
+      : [];
+  },
 };
 
 export default nextConfig;
