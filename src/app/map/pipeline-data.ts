@@ -56,7 +56,8 @@ export const STATIONS: Record<StationId, Station> = {
     you: "You merge. Nobody else holds the key.", col: 4, row: 2,
   },
   demo: {
-    color: "#ffffff", name: "Demo Page", role: "Vercel. Auto-deploy",
+    // White on the diagram. It follows the ink, so it still shows on a light ground.
+    color: "var(--text)", name: "Demo Page", role: "Vercel. Auto-deploy",
     body: "Every pull request gets a preview. Main goes live as the demo page, with rollbacks.",
     you: "Nothing here. It ships on merge.", col: 5, row: 2,
   },

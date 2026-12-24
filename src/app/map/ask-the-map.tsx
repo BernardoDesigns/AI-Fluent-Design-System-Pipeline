@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import styles from "./map.module.css";
 import {
@@ -10,13 +10,87 @@ import {
 
 type View = "answer" | "walk" | "map";
 
+const FIGTREE =
+  "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap";
+type Theme = "light" | "dark";
+
+/**
+ * Widget mode's contract with the page that frames it. Messages are plain
+ * objects, and the widget only ever talks to its own parent window.
+ *
+ * Host to widget:  { type: "ask-the-map:theme", theme: "light" | "dark" }
+ * Widget to host:  { type: "ask-the-map:ready" } once, then
+ *                  { type: "ask-the-map:height", height: <px> } whenever its
+ *                  content changes height, so the host can size the frame.
+ *
+ * The first theme can also ride in the address: /map/embed?theme=dark.
+ * With neither, the widget follows the visitor's OS setting.
+ */
+function useHostTheme(embed: boolean): Theme {
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  useEffect(() => {
+    if (!embed) return;
+    const asked = new URLSearchParams(window.location.search).get("theme");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    let told = asked === "light" || asked === "dark";
+    // Read once on mount: the address and the OS setting only exist in the browser.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTheme(told ? (asked as Theme) : media.matches ? "dark" : "light");
+
+    function onMessage(event: MessageEvent) {
+      if (event.source !== window.parent) return;
+      const data = event.data as { type?: unknown; theme?: unknown } | null;
+      if (data?.type !== "ask-the-map:theme") return;
+      if (data.theme === "light" || data.theme === "dark") {
+        told = true;
+        setTheme(data.theme);
+      }
+    }
+    function onOsChange() {
+      if (!told) setTheme(media.matches ? "dark" : "light");
+    }
+    window.addEventListener("message", onMessage);
+    media.addEventListener("change", onOsChange);
+    window.parent.postMessage({ type: "ask-the-map:ready" }, "*");
+    return () => {
+      window.removeEventListener("message", onMessage);
+      media.removeEventListener("change", onOsChange);
+    };
+  }, [embed]);
+
+  // A frame is only see-through when its color-scheme matches the host's.
+  useEffect(() => {
+    if (embed) document.documentElement.style.colorScheme = theme;
+  }, [embed, theme]);
+
+  return theme;
+}
+
 // This page wears the pipeline diagram's look and uses plain elements with its
 // own stylesheet, not src/components/ui. See the note at the top of
 // map.module.css for why.
-export function AskTheMap({ fontClassName }: { fontClassName: string }) {
+export function AskTheMap({ embed = false }: { embed?: boolean }) {
   const [picked, setPicked] = useState(0);
   const [view, setView] = useState<View>("answer");
   const [step, setStep] = useState(0);
+  const theme = useHostTheme(embed);
+  const root = useRef<HTMLDivElement>(null);
+
+  // Tell the host how tall the widget is, now and after every change.
+  useEffect(() => {
+    const el = root.current;
+    if (!embed || !el) return;
+    const report = () =>
+      window.parent.postMessage(
+        { type: "ask-the-map:height", height: Math.ceil(el.getBoundingClientRect().height) },
+        "*",
+      );
+    const observer = new ResizeObserver(report);
+    observer.observe(el);
+    report();
+    return () => observer.disconnect();
+  }, [embed]);
 
   const question = QUESTIONS[picked];
   const stationId = question.steps[step];
@@ -38,15 +112,26 @@ export function AskTheMap({ fontClassName }: { fontClassName: string }) {
   }
 
   return (
-    <div className={`${styles.page} ${fontClassName}`}>
+    <div
+      ref={root}
+      className={`${styles.page} ${embed ? styles.embed : ""}`}
+      data-theme={embed ? theme : undefined}
+    >
+      {/* Figtree, the diagram's typeface, straight from Google Fonts. Not next/font: the widget runs in a
+          locked-down frame with no origin of its own, where the browser refuses font files that this app
+          serves itself, and Google's font files are readable from anywhere. */}
+      <link rel="stylesheet" href={FIGTREE} precedence="default" />
       <div className={styles.shell}>
-        <header>
-          <h1 className={styles.title}>Ask the map</h1>
-          <p className={styles.lede}>
-            Start from a question. The pipeline answers in three sentences, then walks you
-            through it or shows you where it sits.
-          </p>
-        </header>
+        {/* Framed, the host page brings its own heading and footer. */}
+        {!embed && (
+          <header>
+            <h1 className={styles.title}>Ask the map</h1>
+            <p className={styles.lede}>
+              Start from a question. The pipeline answers in three sentences, then walks you
+              through it or shows you where it sits.
+            </p>
+          </header>
+        )}
 
         <main className={`${styles.layout} ${view !== "map" ? styles.withList : ""}`}>
           {view !== "map" && (
@@ -230,7 +315,7 @@ export function AskTheMap({ fontClassName }: { fontClassName: string }) {
           )}
         </main>
 
-        <p className={styles.footer}>© 2026 Bellwether Designs. All rights reserved.</p>
+        {!embed && <p className={styles.footer}>© 2026 Bellwether Designs. All rights reserved.</p>}
       </div>
     </div>
   );

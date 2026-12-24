@@ -17,8 +17,17 @@ body:has(.page) {
   --raised: #262626;
   --line: #333333;
   --text: #f5f5f5;
+  --on-text: #0f0f0f;
+  --body: #e5e5e5;
   --soft: #c4c4c4;
   --quiet: #a3a3a3;
+  --done: #8a8a8a;
+  --dim-fill: #161616;
+  --dim-line: #2a2a2a;
+  --dim-text: #8a8a8a;
+  --dim-dot: #5c5c5c;
+  --hover: #d4d4d4;
+  font-family: Figtree, system-ui, sans-serif;
   min-height: 100vh;
   background: var(--board);
   color: var(--text);
@@ -90,7 +99,7 @@ body:has(.page) {
 
 .page button:focus-visible,
 .mapScroll:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -110,7 +119,7 @@ body:has(.page) {
 .question[aria-pressed="true"] {
   background: var(--text);
   border-color: var(--text);
-  color: var(--board);
+  color: var(--on-text);
 }
 
 .panel {
@@ -192,7 +201,7 @@ body:has(.page) {
 .primary {
   border: 1.5px solid var(--text);
   background: var(--text);
-  color: var(--board);
+  color: var(--on-text);
   font-weight: 700;
 }
 
@@ -250,7 +259,7 @@ body:has(.page) {
 }
 
 .stop[data-state="done"] span {
-  background: #8a8a8a;
+  background: var(--done);
 }
 
 .station {
@@ -284,7 +293,7 @@ body:has(.page) {
   margin: 0;
   font-size: 18px;
   line-height: 28px;
-  color: #e5e5e5;
+  color: var(--body);
 }
 
 .hand {
@@ -346,9 +355,9 @@ body:has(.page) {
   align-items: center;
   gap: 8px;
   border-radius: 8px;
-  border: 1.5px solid #2a2a2a;
-  background: #161616;
-  color: #8a8a8a;
+  border: 1.5px solid var(--dim-line);
+  background: var(--dim-fill);
+  color: var(--dim-text);
   font-size: 13px;
   line-height: 16px;
   font-weight: 600;
@@ -357,11 +366,11 @@ body:has(.page) {
 .node .dot {
   width: 8px;
   height: 8px;
-  background: #5c5c5c;
+  background: var(--dim-dot);
 }
 
 .node[data-lit="true"] {
-  border-color: #8a8a8a;
+  border-color: var(--done);
   background: var(--raised);
   color: var(--text);
 }
@@ -390,8 +399,8 @@ body:has(.page) {
   }
 
   .primary:hover {
-    background: #d4d4d4;
-    border-color: #d4d4d4;
+    background: var(--hover);
+    border-color: var(--hover);
   }
 }
 
@@ -413,4 +422,49 @@ body:has(.page) {
     font-size: 19px;
     line-height: 30px;
   }
+}
+
+/*
+ * Widget mode (/map/embed): the page is framed inside another site, so it
+ * paints no ground of its own and the host's background shows through every
+ * surface. Fills become clear or a light tint of the ink. The host says which
+ * theme it is in; the ink flips to match. Colors follow the portfolio's ink
+ * (#111110) and poured (#d8d7d1).
+ */
+html:has(.embed),
+body:has(.embed) {
+  background: transparent;
+}
+
+.embed {
+  --board: transparent;
+  --card: transparent;
+  --raised: color-mix(in srgb, var(--text) 8%, transparent);
+  --line: color-mix(in srgb, var(--text) 30%, transparent);
+  --body: color-mix(in srgb, var(--text) 92%, transparent);
+  --soft: color-mix(in srgb, var(--text) 80%, transparent);
+  --quiet: color-mix(in srgb, var(--text) 68%, transparent);
+  --done: color-mix(in srgb, var(--text) 55%, transparent);
+  --dim-fill: transparent;
+  --dim-line: color-mix(in srgb, var(--text) 16%, transparent);
+  --dim-text: color-mix(in srgb, var(--text) 62%, transparent);
+  --dim-dot: color-mix(in srgb, var(--text) 40%, transparent);
+  --hover: color-mix(in srgb, var(--text) 85%, transparent);
+  min-height: 0;
+}
+
+.embed[data-theme="dark"] {
+  --text: #d8d7d1;
+  --on-text: #111110;
+}
+
+.embed[data-theme="light"] {
+  --text: #111110;
+  --on-text: #d8d7d1;
+}
+
+.embed .shell {
+  max-width: none;
+  /* Room for focus rings only: the host page owns the margins. */
+  padding: 4px;
 }
