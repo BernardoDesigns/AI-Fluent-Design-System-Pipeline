@@ -398,6 +398,14 @@ body:has(.page) {
     background: var(--raised);
   }
 
+  .question:not([aria-pressed="true"]):hover {
+    border-color: var(--text);
+  }
+
+  .embed .secondary:not(:disabled):hover {
+    background: color-mix(in srgb, var(--text) 16%, transparent);
+  }
+
   .primary:hover {
     background: var(--hover);
     border-color: var(--hover);
@@ -467,4 +475,40 @@ body:has(.embed) {
   max-width: none;
   /* Room for focus rings only: the host page owns the margins. */
   padding: 4px;
+}
+
+/*
+ * In the widget only the question buttons wear an outline, so they are the
+ * one thing that reads as a choice (Bernardo, Dec 24 2026). The answer, the
+ * walk-through and the map sit straight on the host's ground with no
+ * container. Station boxes keep a faint outline because they are the diagram.
+ */
+.embed .panel {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.embed .chip {
+  min-height: 24px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: none;
+}
+
+.embed .secondary {
+  border-color: transparent;
+  background: var(--raised);
+}
+
+/* Stations on the active path fill with the theme's ink, like the picked
+   question, so the path stands out against either ground. */
+.embed .node[data-lit="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--on-text);
+}
+
+.embed .node[data-lit="true"] .dot {
+  box-shadow: 0 0 0 1.5px var(--on-text);
 }
