@@ -12,6 +12,12 @@ export type Station = {
   body: string;
   /** What the person does at this stop. */
   you: string;
+  /**
+   * The card description on the live Figma board, word for word. Shown when the
+   * station is hovered on the map. Sentences about past test runs are left out
+   * (outside, customs, evals): a visitor has no context for them.
+   */
+  tip: string;
   /** The station's dot color on the diagram. */
   color: string;
   /** Cell on the untangled map: column 0 to 5, row 0 to 4. */
@@ -23,68 +29,94 @@ export const STATIONS: Record<StationId, Station> = {
   outside: {
     color: "#f43f5e", name: "Outside Work", role: "Made outside the system",
     body: "Something made in Claude, v0, Figma Make or Cursor shows up at the door.",
-    you: "You decide it is worth bringing in.", col: 0, row: 0,
+    you: "You decide it is worth bringing in.",
+    tip: "Made in Claude, v0, Figma Make or Cursor.",
+    col: 0, row: 0,
   },
   customs: {
     color: "#14b8a6", name: "Customs Desk", role: "Lane 1. Run three times",
     body: "First question: do we already have it? If so, use ours. If not, raw values are swapped for existing tokens by role.",
-    you: "The swap happens once you approve it.", col: 0, row: 1,
+    you: "The swap happens once you approve it.",
+    tip: "Asks first: do we already have it? If so, use ours. If not, swap raw values for existing tokens by role, once you approve.",
+    col: 0, row: 1,
   },
   figma: {
     color: "#ff3b1f", name: "Figma Desktop", role: "Designer. Source of truth",
     body: "A change in the Variables panel is the starting point. Nothing moves until a token is approved.",
-    you: "You approve the token and run /sync.", col: 0, row: 2,
+    you: "You approve the token and run /sync.",
+    tip: "Changes in the Variables panel are the starting point. Approve a token and /sync brings it to code. Obra shadcn/ui Kit.",
+    col: 0, row: 2,
   },
   mcp: {
     color: "#a855f7", name: "Figma MCP Server", role: "Native. Two-way read and write",
     body: "/sync only reads the live file. Any writes go to a scratch file first.",
-    you: "Nothing here. The live file changes only when you ask.", col: 1, row: 2,
+    you: "Nothing here. The live file changes only when you ask.",
+    tip: "/sync only reads, via the plugin or claude.ai connector. Writes go to scratch. The live file changes only when you ask.",
+    col: 1, row: 2,
   },
   code: {
     color: "#f97316", name: "Claude Code", role: "The orchestrator",
     body: "It matches by variable ID, compares names, bindings and values, and flags spacing breaks.",
-    you: "New variables wait as drafts until you approve them.", col: 2, row: 2,
+    you: "New variables wait as drafts until you approve them.",
+    tip: "Runs /sync: matches by variable ID, diffs names, bindings and values, flags spacing breaks. New variables become drafts you approve.",
+    col: 2, row: 2,
   },
   pr: {
     color: "#facc15", name: "Pull Request", role: "Opened by /sync as a draft",
     body: "The paperwork is filled in and the request is assigned to you. It is marked ready once every check is green.",
-    you: "You review it when it turns ready.", col: 3, row: 2,
+    you: "You review it when it turns ready.",
+    tip: "Paperwork filled in, assigned to you. Marked ready only once every check is green.",
+    col: 3, row: 2,
   },
   gate: {
     color: "#22c55e", name: "The Gate", role: "GitHub. Protected main",
     body: "Checks, paperwork and the token guard all have to pass before anything reaches main.",
-    you: "You merge. Nobody else holds the key.", col: 4, row: 2,
+    you: "You merge. Nobody else holds the key.",
+    tip: "checks ok, paperwork and token guard must pass. Then you merge. Nobody else holds the key.",
+    col: 4, row: 2,
   },
   demo: {
     // White on the diagram. It follows the ink, so it still shows on a light ground.
     color: "var(--text)", name: "Demo Page", role: "Vercel. Auto-deploy",
     body: "Every pull request gets a preview. Main goes live as the demo page, with rollbacks.",
-    you: "Nothing here. It ships on merge.", col: 5, row: 2,
+    you: "Nothing here. It ships on merge.",
+    tip: "Builds a preview for every PR. Main goes live as the Next.js demo page, with rollbacks.",
+    col: 5, row: 2,
   },
   map: {
     color: "#0ea5e9", name: "design-map.json", role: "Translation dictionary",
     body: "Claude Code reads it first to know which Figma collections to pull. On every sync that finds a change it writes the new values, aliases and a log entry back.",
-    you: "Nothing here. The update rides in the same pull request you review.", col: 2, row: 1,
+    you: "Nothing here. The update rides in the same pull request you review.",
+    tip: "Maps Figma variable IDs to CSS properties and Tailwind keys. Updated only by /sync.",
+    col: 2, row: 1,
   },
   rules: {
     color: "#38bdf8", name: "guidelines/", role: "The rule book",
     body: "Rules written as orders, with one owner per fact. Lessons from releases land here.",
-    you: "You own what becomes a rule.", col: 2, row: 3,
+    you: "You own what becomes a rule.",
+    tip: "Rules written as orders, one owner per fact. Component tokens only on demand.",
+    col: 2, row: 3,
   },
   story: {
     color: "#ec4899", name: "Storybook", role: "Component library",
     body: "Every variant and state lives here, with a light and dark switch. Its screenshots feed the comparison.",
-    you: "Nothing here. It serves what exists.", col: 3, row: 3,
+    you: "Nothing here. It serves what exists.",
+    tip: "Every variant and state, now with a light/dark switch. Serves a components manifest to Claude Code over MCP.",
+    col: 3, row: 3,
   },
   diff: {
     color: "#84cc16", name: "Pixel Diff", role: "Run by hand. Flags, does not block",
     body: "Mapped stories are compared with their Figma frames. Anything over 2% off gets flagged.",
-    you: "Eyes judge, diffs measure. You make the call.", col: 3, row: 4,
+    you: "Eyes judge, diffs measure. You make the call.",
+    tip: "Compares mapped stories with their Figma frames and flags anything over 2% off. Light mode, resting state. Eyes judge, diffs measure.",
+    col: 3, row: 4,
   },
   evals: {
     color: "#6366f1", name: "Release + Evals", role: "Run by hand. Baselines logged",
     body: "Versions, changelog and impact report. Test run results are logged against baselines.",
-    you: "You decide the gaps still open.", col: 2, row: 4,
+    you: "You decide the gaps still open.",
+    tip: "Versions, changelog and impact report work.",
+    col: 2, row: 4,
   },
 };
 

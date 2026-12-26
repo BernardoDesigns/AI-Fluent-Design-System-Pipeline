@@ -311,7 +311,8 @@ body:has(.page) {
    shrinking it would make the station names unreadable. */
 .mapScroll {
   overflow-x: auto;
-  padding: 2px;
+  /* Room for a station's focus ring, which this box would clip. */
+  padding: 4px;
 }
 
 .map {
@@ -338,9 +339,24 @@ body:has(.page) {
   border: 1.5px solid var(--dim-line);
   background: var(--dim-fill);
   color: var(--dim-text);
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 600;
+  text-align: left;
+}
+
+/* A station's description. Always solid, because the widget has no ground of
+   its own. It lets the pointer through, so the stations it covers can still be
+   hovered on the way past. */
+.tip {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--text);
+  background: var(--on-text);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  pointer-events: none;
 }
 
 .node .dot {
@@ -384,6 +400,10 @@ body:has(.page) {
 
   .embed .secondary:not(:disabled):hover {
     background: color-mix(in srgb, var(--text) 16%, transparent);
+  }
+
+  .page .node:hover {
+    border-color: var(--text);
   }
 
   .primary:hover {
@@ -518,7 +538,7 @@ body:has(.embed) {
 .eyebrow,
 .next,
 .role,
-.node,
+.page .node,
 .footer {
   font-family: var(--mono);
 }
@@ -532,8 +552,11 @@ body:has(.embed) {
   font-size: 13px;
 }
 
-.node {
+/* Named with .page so it wins over the shared button reset. */
+.page .node {
+  cursor: default;
   font-size: 11.5px;
+  line-height: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
