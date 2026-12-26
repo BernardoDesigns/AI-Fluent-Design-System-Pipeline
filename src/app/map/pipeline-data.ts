@@ -122,7 +122,6 @@ export const EDGES: Record<EdgeId, [number, number, number, number][]> = {
 
 export type Question = {
   label: string;
-  answer: string;
   /** The stops of the walk-through, in order. */
   steps: StationId[];
   /** Stations the path passes through without stopping. */
@@ -135,15 +134,11 @@ export type Question = {
 export const QUESTIONS: Question[] = [
   {
     label: "I changed a color in Figma. What happens next?",
-    answer:
-      "You approve the token and run /sync. Claude Code reads the file, matches by variable ID, updates design-map.json and the code, and opens a draft pull request. Once every check is green you merge, and main goes live on the demo page.",
     steps: ["figma", "mcp", "code", "map", "pr", "gate", "demo"],
     edges: ["figma-mcp", "mcp-code", "code-map", "code-pr", "pr-gate", "gate-demo"],
   },
   {
     label: "Someone built a component in v0. How does it get in?",
-    answer:
-      "It stops at the Customs Desk first, which asks: do we already have it? If so, we use ours. If not, its raw values are swapped for existing tokens once you approve, it lands in a scratch file, and a pull request carries it in.",
     steps: ["outside", "customs", "figma", "pr", "gate"],
     passes: ["mcp", "code", "map"],
     edges: ["outside-customs", "customs-figma", "figma-mcp", "mcp-code", "code-map", "code-pr", "pr-gate"],
@@ -160,22 +155,16 @@ export const QUESTIONS: Question[] = [
   },
   {
     label: "How do we know the code matches the design?",
-    answer:
-      "Storybook holds every variant and state. Pixel Diff compares mapped stories with their Figma frames and flags anything over 2% off, in light mode at resting state. It runs by hand and flags without blocking, so eyes judge and diffs measure.",
     steps: ["story", "diff", "evals"],
     edges: ["story-diff", "diff-evals"],
   },
   {
     label: "Who can ship to production?",
-    answer:
-      "Only you. Main is protected, so checks, paperwork and the token guard all have to pass, and then you merge. Vercel deploys on merge, with rollbacks.",
     steps: ["pr", "gate", "demo"],
     edges: ["pr-gate", "gate-demo"],
   },
   {
     label: "Where do the rules live, and how do they change?",
-    answer:
-      "They live in guidelines/, written as orders with one owner per fact. They change when a release teaches something: results are logged, lessons become rules, and Claude Code follows them on the next run.",
     steps: ["diff", "evals", "rules", "code"],
     edges: ["diff-evals", "evals-rules", "rules-code"],
   },
