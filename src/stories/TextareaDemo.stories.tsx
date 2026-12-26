@@ -46,7 +46,7 @@ export const WithLabel: Story = {
   name: "With Label",
   render: () => (
     <div className="grid w-full max-w-sm gap-1.5">
-      <label htmlFor="message" className="text-sm font-medium">
+      <label htmlFor="message" className="font-mono text-sm font-medium">
         Your message
       </label>
       <Textarea id="message" placeholder="Type your message here..." />

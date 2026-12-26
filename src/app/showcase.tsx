@@ -93,7 +93,7 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
           <div className="flex flex-wrap items-center gap-3">
             {(["default", "secondary", "destructive", "outline"] as const).map(
               (v) => (
-                <Badge key={v} variant={v} className="font-mono">
+                <Badge key={v} variant={v}>
                   {v.charAt(0).toUpperCase() + v.slice(1)}
                 </Badge>
               )
@@ -184,7 +184,7 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectLabel className="font-mono">Status</SelectLabel>
+                  <SelectLabel>Status</SelectLabel>
                   <SelectItem value="active">Active</SelectItem>
                   <SelectItem value="inactive">Inactive</SelectItem>
                   <SelectItem value="pending">Pending</SelectItem>
@@ -355,7 +355,7 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
             12 components &middot; 4 token collections &middot; Figma &rarr; Code
           </p>
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono">v1.0</Badge>
+            <Badge variant="outline">v1.0</Badge>
           </div>
         </div>
       </footer>
