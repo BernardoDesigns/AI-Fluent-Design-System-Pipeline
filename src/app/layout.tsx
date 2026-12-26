@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { demoFontVariables } from "./demo-fonts";
 import "./globals.css";
+import "./demo-theme.css";
 
 export const metadata: Metadata = {
   title: "Bernardo Designs System",
@@ -13,15 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@400;500;600;700&family=Sometype+Mono:wght@400;500;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" data-theme="demo" className={demoFontVariables}>
       <body className="antialiased">
         {children}
         <Analytics />
