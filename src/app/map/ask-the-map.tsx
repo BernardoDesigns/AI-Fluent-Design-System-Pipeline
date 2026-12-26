@@ -10,8 +10,10 @@ import {
 
 type View = "answer" | "walk" | "map";
 
-const FIGTREE =
-  "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap";
+// Bernardo's font set (Dec 25 2026): Anton for big display type, Archivo for
+// body text, JetBrains Mono for labels and small text.
+const FONTS =
+  "https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap";
 type Theme = "light" | "dark";
 
 /**
@@ -125,10 +127,10 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
       className={`${styles.page} ${embed ? styles.embed : ""} ${alone ? styles.alone : ""}`}
       data-theme={embed ? theme : undefined}
     >
-      {/* Figtree, the diagram's typeface, straight from Google Fonts. Not next/font: the widget runs in a
+      {/* The three typefaces, straight from Google Fonts. Not next/font: the widget runs in a
           locked-down frame with no origin of its own, where the browser refuses font files that this app
           serves itself, and Google's font files are readable from anywhere. */}
-      <link rel="stylesheet" href={FIGTREE} precedence="default" />
+      <link rel="stylesheet" href={FONTS} precedence="default" />
       <div className={styles.shell}>
         {/* Framed, the host page brings its own heading and footer. */}
         {!embed && (

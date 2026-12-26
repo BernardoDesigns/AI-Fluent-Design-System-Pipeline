@@ -1,5 +1,5 @@
 /*
- * Ask the map wears the pipeline diagram's own look: dark board, Figtree,
+ * Ask the map wears the pipeline diagram's own look: dark board,
  * #333 card outlines and one dot color per station.
  *
  * It is NOT bound to the design system's tokens, on purpose (Bernardo's
@@ -27,7 +27,9 @@ body:has(.page) {
   --dim-text: #8a8a8a;
   --dim-dot: #5c5c5c;
   --hover: #d4d4d4;
-  font-family: Figtree, system-ui, sans-serif;
+  --display: Anton, Impact, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  font-family: Archivo, system-ui, sans-serif;
   min-height: 100vh;
   background: var(--board);
   color: var(--text);
@@ -528,4 +530,41 @@ body:has(.embed) {
   .embed.alone .shell {
     padding: 32px 16px 48px;
   }
+}
+
+/*
+ * Type (Bernardo, Dec 25 2026): Anton for big display type, Archivo for body
+ * text, JetBrains Mono for labels and small text. Anton has one weight.
+ */
+.title,
+.stationName,
+.mapTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.eyebrow,
+.next,
+.role,
+.chip,
+.node,
+.footer {
+  font-family: var(--mono);
+}
+
+.eyebrow {
+  font-size: 12px;
+}
+
+.chip,
+.next,
+.role {
+  font-size: 13px;
+}
+
+.node {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
