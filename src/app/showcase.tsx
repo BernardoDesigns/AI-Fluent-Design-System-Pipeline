@@ -25,7 +25,7 @@ import { Separator } from "@/components/ui/separator";
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-4 font-sans text-lg font-semibold tracking-tight">{title}</h2>
+      <h2 className="mb-4 font-heading text-2xl font-normal">{title}</h2>
       <div className="rounded-xl border bg-card p-6">{children}</div>
     </section>
   );
@@ -52,12 +52,12 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="border-b">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-8">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-8">
           <div>
-            <h1 className="font-sans text-2xl font-bold tracking-tight">
+            <h1 className="font-heading text-4xl font-normal md:text-7xl">
               Bernardo Designs System
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground font-serif">
+            <p className="mt-3 text-sm text-muted-foreground">
               Component Showcase — powered by the design-to-production pipeline
             </p>
           </div>
@@ -93,7 +93,7 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
           <div className="flex flex-wrap items-center gap-3">
             {(["default", "secondary", "destructive", "outline"] as const).map(
               (v) => (
-                <Badge key={v} variant={v}>
+                <Badge key={v} variant={v} className="font-mono">
                   {v.charAt(0).toUpperCase() + v.slice(1)}
                 </Badge>
               )
@@ -106,10 +106,10 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
           <Card>
             <CardHeader>
               <CardTitle>Project Overview</CardTitle>
-              <CardDescription className="font-serif">Design tokens synced from Figma</CardDescription>
+              <CardDescription>Design tokens synced from Figma</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground font-serif">
+              <p className="text-sm text-muted-foreground">
                 {facts.components} components installed, {facts.collections} token collections mapped,
                 fonts: {facts.fonts.join(", ")}.
               </p>
@@ -157,9 +157,9 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
         <Section title="Textarea">
           <div className="space-y-3">
             <div className="grid gap-1.5">
-              <label htmlFor="showcase-textarea" className="text-sm font-medium">Message</label>
+              <label htmlFor="showcase-textarea" className="font-mono text-sm font-medium">Message</label>
               <Textarea id="showcase-textarea" placeholder="Type your message here..." />
-              <p className="text-xs text-muted-foreground font-serif">Max 500 characters.</p>
+              <p className="font-mono text-xs text-muted-foreground">Max 500 characters.</p>
             </div>
             <Textarea disabled placeholder="Disabled textarea" />
           </div>
@@ -184,7 +184,7 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectLabel>Status</SelectLabel>
+                  <SelectLabel className="font-mono">Status</SelectLabel>
                   <SelectItem value="active">Active</SelectItem>
                   <SelectItem value="inactive">Inactive</SelectItem>
                   <SelectItem value="pending">Pending</SelectItem>
@@ -199,19 +199,19 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Switch id="notifications" defaultChecked />
-              <label htmlFor="notifications" className="text-sm font-medium">Notifications</label>
+              <label htmlFor="notifications" className="font-mono text-sm font-medium">Notifications</label>
             </div>
             <div className="flex items-center gap-3">
               <Switch id="marketing" />
-              <label htmlFor="marketing" className="text-sm font-medium">Marketing emails</label>
+              <label htmlFor="marketing" className="font-mono text-sm font-medium">Marketing emails</label>
             </div>
             <div className="flex items-center gap-3">
               <Switch id="disabled-switch" disabled />
-              <label htmlFor="disabled-switch" className="text-sm font-medium text-muted-foreground">Disabled</label>
+              <label htmlFor="disabled-switch" className="font-mono text-sm font-medium text-muted-foreground">Disabled</label>
             </div>
             <div className="flex items-center gap-3">
               <Switch id="small-switch" size="sm" defaultChecked />
-              <label htmlFor="small-switch" className="text-sm font-medium">Small size</label>
+              <label htmlFor="small-switch" className="font-mono text-sm font-medium">Small size</label>
             </div>
           </div>
         </Section>
@@ -226,13 +226,13 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
                 <TabsTrigger value="billing">Billing</TabsTrigger>
               </TabsList>
               <TabsContent value="account">
-                <p className="text-sm text-muted-foreground pt-2 font-serif">Manage your account settings.</p>
+                <p className="text-sm text-muted-foreground pt-2">Manage your account settings.</p>
               </TabsContent>
               <TabsContent value="password">
-                <p className="text-sm text-muted-foreground pt-2 font-serif">Change your password here.</p>
+                <p className="text-sm text-muted-foreground pt-2">Change your password here.</p>
               </TabsContent>
               <TabsContent value="billing">
-                <p className="text-sm text-muted-foreground pt-2 font-serif">Manage billing and subscriptions.</p>
+                <p className="text-sm text-muted-foreground pt-2">Manage billing and subscriptions.</p>
               </TabsContent>
             </Tabs>
             <Tabs defaultValue="overview">
@@ -241,10 +241,10 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
                 <TabsTrigger value="analytics">Analytics</TabsTrigger>
               </TabsList>
               <TabsContent value="overview">
-                <p className="text-sm text-muted-foreground pt-2 font-serif">Line variant tabs.</p>
+                <p className="text-sm text-muted-foreground pt-2">Line variant tabs.</p>
               </TabsContent>
               <TabsContent value="analytics">
-                <p className="text-sm text-muted-foreground pt-2 font-serif">Analytics view.</p>
+                <p className="text-sm text-muted-foreground pt-2">Analytics view.</p>
               </TabsContent>
             </Tabs>
           </div>
@@ -335,7 +335,7 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
             <div>
               <p className="text-sm font-medium">Horizontal</p>
               <Separator className="my-3" />
-              <p className="text-sm text-muted-foreground font-serif">Content below the separator.</p>
+              <p className="text-sm text-muted-foreground">Content below the separator.</p>
             </div>
             <div className="flex h-5 items-center gap-4 text-sm">
               <span>Blog</span>
@@ -351,11 +351,11 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
       {/* Footer */}
       <footer className="border-t">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-          <p className="text-xs text-muted-foreground font-serif">
+          <p className="font-mono text-xs text-muted-foreground">
             12 components &middot; 4 token collections &middot; Figma &rarr; Code
           </p>
           <div className="flex items-center gap-2">
-            <Badge variant="outline">v1.0</Badge>
+            <Badge variant="outline" className="font-mono">v1.0</Badge>
           </div>
         </div>
       </footer>
