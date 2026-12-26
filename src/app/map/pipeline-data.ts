@@ -22,7 +22,7 @@ export type Station = {
 export const STATIONS: Record<StationId, Station> = {
   outside: {
     color: "#f43f5e", name: "Outside Work", role: "Made outside the system",
-    body: "Something made in Claude, v0, Figma Make or Cursor shows up at the door. The star rating came in this way.",
+    body: "Something made in Claude, v0, Figma Make or Cursor shows up at the door.",
     you: "You decide it is worth bringing in.", col: 0, row: 0,
   },
   customs: {

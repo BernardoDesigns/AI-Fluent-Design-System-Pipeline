@@ -197,9 +197,6 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                 <h2 className={styles.eyebrow}>
                   Stop {step + 1} of {question.steps.length}
                 </h2>
-                <span className={styles.next}>
-                  {last ? "Last stop" : `Next: ${STATIONS[question.steps[step + 1]].name}`}
-                </span>
               </div>
               <ol className={styles.stops} aria-label="Stops on this path">
                 {question.steps.map((id, i) => (
@@ -252,7 +249,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                     </button>
                   ) : (
                     <button type="button" className={styles.primary} onClick={() => setStep((s) => s + 1)}>
-                      Next stop
+                      Next: {STATIONS[question.steps[step + 1]].name}
                     </button>
                   )}
                 </div>
