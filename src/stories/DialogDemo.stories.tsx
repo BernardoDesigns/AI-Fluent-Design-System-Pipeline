@@ -62,11 +62,11 @@ export const WithForm: Story = {
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid gap-2">
-            <label htmlFor="name" className="text-sm font-medium">Name</label>
+            <label htmlFor="name" className="font-mono text-sm font-medium">Name</label>
             <Input id="name" defaultValue="Bernardo" />
           </div>
           <div className="grid gap-2">
-            <label htmlFor="email" className="text-sm font-medium">Email</label>
+            <label htmlFor="email" className="font-mono text-sm font-medium">Email</label>
             <Input id="email" defaultValue="bernardo@example.com" />
           </div>
         </div>

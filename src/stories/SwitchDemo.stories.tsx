@@ -60,7 +60,7 @@ export const WithLabel: Story = {
   render: () => (
     <div className="flex items-center gap-2">
       <Switch id="airplane-mode" />
-      <label htmlFor="airplane-mode" className="text-sm font-medium">
+      <label htmlFor="airplane-mode" className="font-mono text-sm font-medium">
         Airplane Mode
       </label>
     </div>
