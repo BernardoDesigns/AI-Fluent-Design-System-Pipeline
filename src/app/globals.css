@@ -9,7 +9,7 @@
 @import "../styles/spacing.css";
 /* Chart colors come from Figma's chart colors collection (ruling Dec 20: Figma's set wins). */
 @import "../styles/chart-colors.css";
-/* Font families come from the generated typography file (ruling Dec 20: serif body, sans headings, as Figma has it). */
+/* Font families come from the generated typography file (ruling Dec 26: Anton, Archivo and JetBrains Mono, as Figma has it). */
 @import "../styles/typography.css";
 
 @custom-variant dark (&:is(.dark *));

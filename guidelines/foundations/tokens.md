@@ -60,9 +60,14 @@ Structures in use today (Dec 20):
 
 ## Fonts
 
-- Body text, labels and controls use `font-family-body`, which points to the serif (Source Serif 4). Only the heading 1 to 4 text styles and caption use the sans (`font-family-headings`, Source Sans 3). Component titles, such as Card titles, are serif in Figma, so they stay serif in code. Code sets the serif on `html` and uses `font-sans` only where Figma uses a heading or caption style (ruling Dec 20: serif body, as Figma has it).
+- Three families, one job each (ruling Dec 26, replaces the Dec 20 serif body):
+  - Anton is for big display type: the heading 1 to 3 text styles, through `font-family-headings`. It has one weight, Regular, so never ask for a bold Anton.
+  - Archivo is for body text, buttons, inputs and component titles, through `font-family-body`, which points to `font-family-sans`. Heading 4 is Archivo SemiBold, because it titles components such as dialogs, where Anton is too loud.
+  - JetBrains Mono is for labels and small text, through `font-family-monospace`: the `label`, `caption`, `paragraph mini/regular` and `paragraph mini/bold` text styles. `paragraph mini/medium` stays Archivo, because it is the text inside mini controls.
+- Code sets the body font on `html`. Use `font-heading` or `font-mono` only where Figma uses a heading, label, caption or mini style.
+- `font-family-serif` still holds Source Serif 4, but nothing uses it. Do not use it for new work.
 - Never set a font family by hand in a component. Point at the font variables.
-- No licensed fonts. Every family in the parent must be free to embed on the web and loadable by agents: Source Sans 3 (sans), Source Serif 4 (serif), Sometype Mono (mono). If a licensed font shows up, swap it for Source Sans 3 (ruling Dec 21). SF Pro Rounded was dropped for this reason: agents could not load it in Figma and the web could not embed it.
+- No licensed fonts. Every family in the parent must be free to embed on the web and loadable by agents, as Anton, Archivo and JetBrains Mono are. If a licensed font shows up, swap it for Archivo (Dec 21 ruling, which named Source Sans 3, the sans at the time). SF Pro Rounded was dropped for this reason: agents could not load it in Figma and the web could not embed it.
 
 ## Chart colors
 
