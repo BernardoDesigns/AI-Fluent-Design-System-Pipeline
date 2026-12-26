@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import styles from "./map.module.css";
 import {
@@ -9,6 +9,9 @@ import {
 } from "./pipeline-data";
 
 type View = "walk" | "map";
+
+/** Width of a station's tooltip on the map, in px. */
+const TIP_W = 280;
 
 // Bernardo's font set (Dec 25 2026): Anton for big display type, Archivo for
 // body text, JetBrains Mono for labels and small text.
@@ -101,6 +104,37 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
     report();
     return () => observer.disconnect();
   }, [embed]);
+
+  // The station whose description is showing on the map, and where it sits.
+  const [tip, setTip] = useState<{ id: StationId; left: number } | null>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const tipOpen = tip !== null;
+  useEffect(() => {
+    if (!tipOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setTip(null);
+    };
+    // A tap anywhere else closes it: some phones never focus a tapped button, so blur is not enough.
+    const onPress = (event: PointerEvent) => {
+      if (!(event.target as Element).closest("[data-station]")) setTip(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPress);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPress);
+    };
+  }, [tipOpen]);
+
+  // Center the tooltip on its station, then keep it inside the part of the map
+  // that is scrolled into view, since the scroll area clips what hangs outside.
+  function showTip(id: StationId) {
+    const box = scroller.current;
+    const from = box?.scrollLeft ?? 0;
+    const to = Math.min(MAP_W, from + (box ? box.clientWidth - 8 : MAP_W));
+    const centered = STATIONS[id].col * COL_PITCH + (NODE_W - TIP_W) / 2;
+    setTip({ id, left: Math.max(from, Math.min(centered, to - TIP_W)) });
+  }
 
   const question = QUESTIONS[picked];
   const stationId = question.steps[step];
@@ -240,6 +274,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                 </span>
               </div>
               <div
+                ref={scroller}
                 className={styles.mapScroll}
                 tabIndex={0}
                 role="group"
@@ -261,27 +296,56 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                     const s = STATIONS[id];
                     const on = lit.has(id);
                     return (
-                      <div
-                        key={id}
-                        className={styles.node}
-                        data-lit={on}
-                        style={{
-                          left: s.col * COL_PITCH,
-                          top: s.row * ROW_PITCH,
-                          width: NODE_W,
-                          height: NODE_H,
-                        }}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={styles.dot}
-                          style={on ? { background: s.color } : undefined}
-                        />
-                        {s.name}
-                        {on && <span className={styles.srOnly}> (on this path)</span>}
-                      </div>
+                      <Fragment key={id}>
+                        <button
+                          type="button"
+                          className={styles.node}
+                          data-station={id}
+                          data-lit={on}
+                          aria-describedby={`about-${id}`}
+                          style={{
+                            left: s.col * COL_PITCH,
+                            top: s.row * ROW_PITCH,
+                            width: NODE_W,
+                            height: NODE_H,
+                          }}
+                          onPointerEnter={(e) => e.pointerType === "mouse" && showTip(id)}
+                          onPointerLeave={(e) => e.pointerType === "mouse" && setTip(null)}
+                          onFocus={() => showTip(id)}
+                          onBlur={() => setTip(null)}
+                          onClick={() => showTip(id)}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={styles.dot}
+                            style={on ? { background: s.color } : undefined}
+                          />
+                          {s.name}
+                          {on && <span className={styles.srOnly}> (on this path)</span>}
+                        </button>
+                        <span id={`about-${id}`} hidden>
+                          {s.tip}
+                        </span>
+                      </Fragment>
                     );
                   })}
+                  {/* Below the station in the top rows, above it in the bottom two, so it never leaves
+                      the map. Screen readers get the same words from the station itself. */}
+                  {tip && (
+                    <div
+                      aria-hidden="true"
+                      className={styles.tip}
+                      style={{
+                        left: tip.left,
+                        width: TIP_W,
+                        ...(STATIONS[tip.id].row < 3
+                          ? { top: STATIONS[tip.id].row * ROW_PITCH + NODE_H + 8 }
+                          : { bottom: MAP_H - STATIONS[tip.id].row * ROW_PITCH + 8 }),
+                      }}
+                    >
+                      {STATIONS[tip.id].tip}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className={styles.actions}>
