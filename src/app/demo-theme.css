@@ -1,5 +1,6 @@
-/* The demo app overrides the parent's font tokens, values only. Imported by
-   layout.tsx, not globals.css, so Storybook keeps showing the parent's fonts. */
+/* Points the parent's font tokens at the font files the app hosts itself
+   (demo-fonts.ts). Same families as Figma, so change them there first.
+   Imported by layout.tsx, not globals.css: Storybook loads its own copies. */
 html[data-theme="demo"] {
   --font-family-sans: var(--font-demo-body), system-ui, sans-serif;
   --font-family-serif: var(--font-demo-body), system-ui, sans-serif;

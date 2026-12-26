@@ -17,8 +17,8 @@
 - menu item padding: Figma wins; tokens retuned and select.tsx items and labels use 8 by 5.5 (Dec 20)
 - default text color: a mapping slip; remap foreground to a near black in Figma, then sync (Dec 20)
 - light mode popover: a slip; map popover to the card surface in Figma, then sync (Dec 20)
-- body font: serif body in the parent, as Figma has it (Dec 20)
-- demo app fonts: the demo app overrides the font tokens in src/app/demo-theme.css and loads its fonts in src/app/demo-fonts.ts; Figma, src/styles/ and Storybook keep the parent fonts, and /sync no longer has a font link to update in src/app/layout.tsx (Dec 26)
+- body font: replaced Dec 26. Anton for headings 1 to 3, Archivo for body, JetBrains Mono for labels and small text; Figma has them, code follows in the next token sync (Dec 26)
+- demo app fonts: Bernardo kept them and made them the parent's fonts too; Figma has them, and src/styles/typography.css follows in the next token sync. The app hosts its own font files (src/app/demo-fonts.ts, src/app/demo-theme.css), so /sync has no font link to update in src/app/layout.tsx (Dec 26)
 - Review: list at most 5 minor findings, the rest as a count. Major here also means: a component bound to a raw hex value or a Tailwind palette class instead of a semantic token, because it will ignore parent and child overrides. No minor or major findings on: src/stories/assets/ (Storybook starter images, not part of the system).
 - Team: Vercel deploys main on every push; never run vercel deploy or vercel --prod from the CLI
 - Team: Only /sync changes design-map.json and src/styles/, on a design-system-update/token-sync-* branch; the token guard workflow fails any other PR that touches them
