@@ -8,7 +8,7 @@ import {
   type EdgeId, type StationId,
 } from "./pipeline-data";
 
-type View = "answer" | "walk" | "map";
+type View = "walk" | "map";
 
 // Bernardo's font set (Dec 25 2026): Anton for big display type, Archivo for
 // body text, JetBrains Mono for labels and small text.
@@ -74,7 +74,7 @@ function useHostTheme(embed: boolean): Theme {
 // map.module.css for why.
 export function AskTheMap({ embed = false }: { embed?: boolean }) {
   const [picked, setPicked] = useState(0);
-  const [view, setView] = useState<View>("answer");
+  const [view, setView] = useState<View>("walk");
   const [step, setStep] = useState(0);
   const theme = useHostTheme(embed);
   const root = useRef<HTMLDivElement>(null);
@@ -112,12 +112,13 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
 
   function pick(index: number) {
     setPicked(index);
-    setView("answer");
+    setView("walk");
     setStep(0);
   }
 
+  // From the map, return to the stop the visitor left. A finished walk starts over.
   function walk() {
-    setStep(0);
+    if (last) setStep(0);
     setView("walk");
   }
 
@@ -137,8 +138,8 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
           <header>
             <h1 className={styles.title}>Ask the map</h1>
             <p className={styles.lede}>
-              Start from a question. The pipeline answers in three sentences, then walks you
-              through it or shows you where it sits.
+              Start from a question. The pipeline walks you through it one stop at a time, and shows
+              you where the path sits on the full map.
             </p>
           </header>
         )}
@@ -159,36 +160,6 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                 </button>
               ))}
             </nav>
-          )}
-
-          {view === "answer" && (
-            <section className={styles.panel} aria-label="The short answer">
-              <h2 className={styles.eyebrow}>The short answer</h2>
-              <p className={styles.answer}>{question.answer}</p>
-              <div className={styles.group}>
-                <h3 className={styles.eyebrow}>The path it takes</h3>
-                <ol className={styles.chips}>
-                  {question.steps.map((id, i) => (
-                    <li key={id} className={styles.chip}>
-                      <span
-                        aria-hidden="true"
-                        className={styles.dot}
-                        style={{ background: STATIONS[id].color }}
-                      />
-                      {i + 1}. {STATIONS[id].name}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div className={styles.actions}>
-                <button type="button" className={styles.primary} onClick={walk}>
-                  Walk me through it
-                </button>
-                <button type="button" className={styles.secondary} onClick={() => setView("map")}>
-                  Show it on the full map
-                </button>
-              </div>
-            </section>
           )}
 
           {view === "walk" && (
@@ -231,10 +202,13 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                 <p>{words.you}</p>
               </div>
               <div className={`${styles.actions} ${styles.spread}`}>
-                <button type="button" className={styles.secondary} onClick={() => setView("answer")}>
-                  Back to the answer
-                </button>
-                <div className={styles.actions}>
+                {/* On the last stop this moves to the main button, so it is not offered twice. */}
+                {!last && (
+                  <button type="button" className={styles.secondary} onClick={() => setView("map")}>
+                    Show the path
+                  </button>
+                )}
+                <div className={`${styles.actions} ${styles.steps}`}>
                   <button
                     type="button"
                     className={styles.secondary}
@@ -245,7 +219,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                   </button>
                   {last ? (
                     <button type="button" className={styles.primary} onClick={() => setView("map")}>
-                      See it on the full map
+                      Show the path
                     </button>
                   ) : (
                     <button type="button" className={styles.primary} onClick={() => setStep((s) => s + 1)}>
@@ -313,9 +287,6 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
               <div className={styles.actions}>
                 <button type="button" className={styles.primary} onClick={walk}>
                   Walk me through it
-                </button>
-                <button type="button" className={styles.secondary} onClick={() => setView("answer")}>
-                  Back to the answer
                 </button>
               </div>
             </section>
