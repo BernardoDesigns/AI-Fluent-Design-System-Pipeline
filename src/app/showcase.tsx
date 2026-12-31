@@ -352,7 +352,7 @@ export function Showcase({ facts }: { facts: PipelineFacts }) {
       <footer className="border-t">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
           <p className="font-mono text-xs text-muted-foreground">
-            12 components &middot; 4 token collections &middot; Figma &rarr; Code
+            12 components &middot; 5 token collections &middot; Figma &rarr; Code
           </p>
           <div className="flex items-center gap-2">
             <Badge variant="outline">v1.0</Badge>

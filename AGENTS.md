@@ -2,16 +2,16 @@
 ## Atelier
 
 - Design system: in this repo, in src/components/ui/. Look parts up in storybook.
-- Copy these: `src/components/ui/` (the 12 shadcn parts (radix-nova style) the pipeline maps to Figma and Storybook serves through its MCP).
+- Copy these: `src/components/ui/` (the 17 component files (shadcn radix-nova style, plus our Toolbar and Star Rating) that Storybook serves through its MCP).
 - Never copy these, even though they exist: `src/stories/Button.tsx`, use `src/components/ui/button.tsx` instead; `src/stories/Header.tsx`, use compose from `src/components/ui/` instead; `src/stories/Page.tsx`, use compose from `src/components/ui/` instead.
 - Tokens: use the semantic layer, from src/styles/semantic-colors.css. Never use raw hex or oklch values in components, and Tailwind palette classes such as bg-neutral-500 directly.
 - Breakpoints: Atelier sm = 375px, Atelier md = 768px, Atelier lg = 1280px (here: xl).
-- Spacing: 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64 px, from src/app/globals.css. A gap off this scale needs a reason in the SPEC.
+- Spacing: 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64 px, from src/styles/spacing.css. A gap off this scale needs a reason in the SPEC.
 - Protected, never edited by a build: .claude/commands/ (the pipeline's own slash commands, changed by hand only).
 - Commands: lint `npm run lint`, typecheck `npx tsc --noEmit`, build `npm run build`.
-- Words: semantic colors means the Figma variable collection that maps to CSS custom properties like --primary, in light and dark modes; design map means design-map.json, the Figma to code mapping keyed on variable ID; sync means the /sync command that pulls Figma variables into code over the native Figma MCP, pushes a branch and opens the PR; parent means the planned shared foundations collection; children extend it and may only override values.
+- Words: semantic colors means the Figma variable collection that maps to CSS custom properties like --primary, in light and dark modes; design map means design-map.json, the Figma to code mapping keyed on variable ID; sync means the /sync command that pulls Figma variables into code over the native Figma MCP, pushes a branch and opens the PR; parent means the Bernardo Designs System Figma file, the shared foundations; no child exists yet, and a child may only override values.
 - radius scale: Figma's fixed list wins; globals.css imports border-radius.css and the multiplier is gone (Dec 20)
-- token source: generated files win; globals.css will import src/styles/ and drop its hand-typed values (Dec 20)
+- token source: generated files win; globals.css imports all of src/styles/ and its hand-typed values are gone (Dec 20)
 - semantic colors defined twice: src/styles/semantic-colors.css owns them; globals.css copies get removed (Dec 20)
 - spacing names: structure names (H3); Figma's control, input, inline, field, surface, row, menu and chip spacing tokens ship in src/styles/spacing.css, which globals.css now imports (Dec 20)
 - menu item padding: Figma wins; tokens retuned and select.tsx items and labels use 8 by 5.5 (Dec 20)
