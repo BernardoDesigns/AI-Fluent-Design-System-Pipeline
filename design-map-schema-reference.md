@@ -14,7 +14,7 @@ Think of it like a bilingual dictionary. Figma speaks one language (variable IDs
 Claude Code reads this file to know exactly how to translate in both directions:
 
 - **Figma to Code:** Extract a Figma variable, look up its `codeToken` and `tailwindKey`, generate the right CSS/React output.
-- **Code to Figma:** Read a code change, look up the corresponding `figmaVariableId`, push the update back to Figma via MCP Console.
+- **Code to Figma:** Read a code change, look up the corresponding `figmaVariableId`, push the update back through the native Figma MCP. No command does this yet.
 
 Without this file, Claude Code is guessing. With it, Claude Code is translating.
 
@@ -216,4 +216,4 @@ One-time setup. After that, Claude Code maintains the file during sync operation
 
 ---
 
-*This file lives in the repo root alongside package.json and tailwind.config.ts.*
+*This file lives in the repo root alongside package.json. Tailwind v4 has no config file here; its theme is in `src/app/globals.css`.*

@@ -9,7 +9,7 @@
 
 ## Approved and legacy
 
-- approved: `src/components/ui/` | why: the 12 shadcn parts (radix-nova style) the pipeline maps to Figma and Storybook serves through its MCP
+- approved: `src/components/ui/` | why: the 17 component files (shadcn radix-nova style, plus our Toolbar and Star Rating) that Storybook serves through its MCP
 - legacy: `src/stories/Button.tsx` | instead: `src/components/ui/button.tsx`
 - legacy: `src/stories/Header.tsx` | instead: compose from `src/components/ui/`
 - legacy: `src/stories/Page.tsx` | instead: compose from `src/components/ui/`
@@ -30,7 +30,7 @@
 
 - Unit: px
 - Scale: 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64
-- Source: src/app/globals.css
+- Source: src/styles/spacing.css
 
 ## Protected paths
 
@@ -49,12 +49,12 @@
 - semantic colors | means: the Figma variable collection that maps to CSS custom properties like --primary, in light and dark modes
 - design map | means: design-map.json, the Figma to code mapping keyed on variable ID
 - sync | means: the /sync command that pulls Figma variables into code over the native Figma MCP, pushes a branch and opens the PR
-- parent | means: the planned shared foundations collection; children extend it and may only override values
+- parent | means: the Bernardo Designs System Figma file, the shared foundations; no child exists yet, and a child may only override values
 
 ## Contradictions
 
 - radius scale | found: src/app/globals.css derives sm 6, md 8, lg 10, xl 14, 2xl 18 from --radius; src/styles/border-radius.css says sm 4, md 6, lg 8, xl 12, 2xl 16 | ruling: Figma's fixed list wins; globals.css imports border-radius.css and the multiplier is gone (Dec 20)
-- token source | found: src/app/globals.css is the only token file loaded (layout.tsx, .storybook/preview.tsx); the generated src/styles/*.css files are imported nowhere | ruling: generated files win; globals.css will import src/styles/ and drop its hand-typed values (Dec 20)
+- token source | found: src/app/globals.css is the only token file loaded (layout.tsx, .storybook/preview.tsx); the generated src/styles/*.css files are imported nowhere | ruling: generated files win; globals.css imports all of src/styles/ and its hand-typed values are gone (Dec 20)
 - semantic colors defined twice | found: src/app/globals.css and src/styles/semantic-colors.css; --destructive-foreground exists only in the second | ruling: src/styles/semantic-colors.css owns them; globals.css copies get removed (Dec 20)
 - spacing names | found: src/styles/spacing.css has a named scale (3xs to 5xl) imported nowhere; components use Tailwind numeric steps, including 6px (gap-1.5) and 10px (px-2.5) that the named scale lacks | ruling: structure names (H3); Figma's control, input, inline, field, surface, row, menu and chip spacing tokens ship in src/styles/spacing.css, which globals.css now imports (Dec 20)
 - menu item padding | found: Figma menu items use 8 by 5.5 px (Large 12 by 7.5); src/components/ui/select.tsx and the menu/item-inset tokens used shadcn's 6 by 4 | ruling: Figma wins; tokens retuned and select.tsx items and labels use 8 by 5.5 (Dec 20)

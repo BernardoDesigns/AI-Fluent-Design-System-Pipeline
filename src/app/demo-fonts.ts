@@ -1,7 +1,7 @@
 import { Anton, Archivo, JetBrains_Mono } from "next/font/google";
 
-// The demo app's own type set (ruling Dec 26, docs/atelier-host.md). The parent
-// library keeps its fonts; demo-theme.css points the font tokens at these.
+// Self-hosted copies of the system's fonts (ruling Dec 26, docs/atelier-host.md).
+// The Figma parent uses the same three; demo-theme.css points the font tokens at these.
 const anton = Anton({
   subsets: ["latin"],
   weight: "400",
