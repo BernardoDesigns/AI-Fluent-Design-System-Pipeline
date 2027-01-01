@@ -161,16 +161,8 @@ body:has(.page) {
   align-items: center;
 }
 
-.spread {
-  justify-content: space-between;
-}
-
-.steps {
-  margin-left: auto;
-}
-
 .primary,
-.secondary {
+.path {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -187,24 +179,63 @@ body:has(.page) {
   font-weight: 700;
 }
 
-.secondary {
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  color: var(--text);
-  font-weight: 600;
+/* The portfolio's Marking pink, the same in both themes, with its Ink label
+   (Bernardo, Jan 1 2027). */
+.path {
+  border: 1.5px solid #ff2e88;
+  background: #ff2e88;
+  color: #111110;
 }
 
-.secondary:disabled {
-  opacity: 0.4;
+/* Named with .page so it wins over the shared button reset. */
+.page .path {
+  font-weight: 700;
+}
+
+/* The arrows are 44px targets around 16px glyphs, so the row gives back some of
+   the air they add. */
+.walkHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -14px 0 -20px;
+}
+
+.arrows {
+  display: flex;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+}
+
+.page .arrow[aria-disabled="true"] {
+  opacity: 0.35;
   cursor: default;
 }
 
-.walkHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
+.hint {
+  display: none;
+  margin: 0;
+  color: var(--quiet);
+}
+
+@media (pointer: coarse) {
+  .hint {
+    display: block;
+  }
+
+  .hint[data-last="true"] {
+    visibility: hidden;
+  }
 }
 
 .next {
@@ -244,13 +275,17 @@ body:has(.page) {
   background: var(--done);
 }
 
-/* The part of a stop that swipes sideways. Up and down stays with the page, and
-   the card is clipped here so it never widens the page as it moves. */
+/* The part of a stop that swipes sideways. Up and down stays with the page. */
 .swipe {
   touch-action: pan-y pinch-zoom;
+}
+
+/* Clips the card, so it never widens the page as it moves. */
+.clip {
   overflow-x: clip;
 }
 
+.swipe,
 .card {
   display: flex;
   flex-direction: column;
@@ -405,7 +440,7 @@ body:has(.page) {
 
 @media (hover: hover) and (pointer: fine) {
   .question:not([aria-pressed="true"]):hover,
-  .secondary:not(:disabled):hover {
+  .arrow:not([aria-disabled="true"]):hover {
     background: var(--raised);
   }
 
@@ -413,8 +448,10 @@ body:has(.page) {
     border-color: var(--text);
   }
 
-  .embed .secondary:not(:disabled):hover {
-    background: color-mix(in srgb, var(--text) 16%, transparent);
+  .path:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   .page .node:hover {
@@ -439,11 +476,6 @@ body:has(.page) {
   .title {
     font-size: 30px;
     line-height: 38px;
-  }
-
-  /* Wrapped onto its own row, it lines up with the button above. */
-  .steps {
-    margin-left: 0;
   }
 }
 
@@ -504,11 +536,6 @@ body:has(.embed) {
   padding: 0;
 }
 
-.embed .secondary {
-  border-color: transparent;
-  background: var(--raised);
-}
-
 /* Stations on the active path fill with the theme's ink, like the picked
    question, so the path stands out against either ground. */
 .embed .node[data-lit="true"] {
@@ -553,6 +580,7 @@ body:has(.embed) {
 .eyebrow,
 .next,
 .role,
+.hint,
 .page .node,
 .footer {
   font-family: var(--mono);
@@ -563,6 +591,7 @@ body:has(.embed) {
 }
 
 .next,
+.hint,
 .role {
   font-size: 13px;
 }

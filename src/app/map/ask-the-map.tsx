@@ -77,6 +77,14 @@ function useHostTheme(embed: boolean): Theme {
   return theme;
 }
 
+function Arrow({ back = false }: { back?: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d={back ? "M13 8H3M7 4L3 8L7 12" : "M3 8H13M9 4L13 8L9 12"} />
+    </svg>
+  );
+}
+
 // This page wears the pipeline diagram's look and uses plain elements with its
 // own stylesheet, not src/components/ui. See the note at the top of
 // map.module.css for why.
@@ -164,6 +172,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
 
   function startSwipe(e: SwipeEvent) {
     if (e.pointerType === "mouse" || !e.isPrimary || leaving.current) return;
+    if ((e.target as Element).closest("button")) return;
     card.current?.getAnimations().forEach((a) => a.cancel());
     swipe.current = { pointer: e.pointerId, x: e.clientX, at: e.timeStamp };
   }
@@ -278,6 +287,27 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                 <h2 className={styles.eyebrow}>
                   Stop {step + 1} of {question.steps.length}
                 </h2>
+                {/* Kept focusable at either end, so a keyboard never loses its place. */}
+                <div className={styles.arrows}>
+                  <button
+                    type="button"
+                    className={styles.arrow}
+                    aria-disabled={step === 0}
+                    aria-label={step === 0 ? "Back" : `Back: ${STATIONS[question.steps[step - 1]].name}`}
+                    onClick={() => setStep((s) => Math.max(0, s - 1))}
+                  >
+                    <Arrow back />
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.arrow}
+                    aria-disabled={last}
+                    aria-label={last ? "Next" : `Next: ${STATIONS[question.steps[step + 1]].name}`}
+                    onClick={() => setStep((s) => Math.min(question.steps.length - 1, s + 1))}
+                  >
+                    <Arrow />
+                  </button>
+                </div>
               </div>
               <ol className={styles.stops} aria-label="Stops on this path">
                 {question.steps.map((id, i) => (
@@ -302,51 +332,35 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                 onPointerUp={(e) => endSwipe(e, true)}
                 onPointerCancel={(e) => endSwipe(e, false)}
               >
-                <div ref={card} className={styles.card}>
-                  <div className={styles.station} aria-live="polite">
-                    <h3 className={styles.stationName}>
-                      <span
-                        aria-hidden="true"
-                        className={styles.dot}
-                        style={{ background: station.color }}
-                      />
-                      {station.name}
-                    </h3>
-                    <p className={styles.role}>{station.role}</p>
-                    <p className={styles.body}>{words.body}</p>
-                  </div>
-                  <div className={styles.hand}>
-                    <h3 className={styles.eyebrow}>Your hand on it</h3>
-                    <p>{words.you}</p>
+                <div className={styles.clip}>
+                  <div ref={card} className={styles.card}>
+                    <div className={styles.station} aria-live="polite">
+                      <h3 className={styles.stationName}>
+                        <span
+                          aria-hidden="true"
+                          className={styles.dot}
+                          style={{ background: station.color }}
+                        />
+                        {station.name}
+                      </h3>
+                      <p className={styles.role}>{station.role}</p>
+                      <p className={styles.body}>{words.body}</p>
+                    </div>
+                    <div className={styles.hand}>
+                      <h3 className={styles.eyebrow}>Your hand on it</h3>
+                      <p>{words.you}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className={`${styles.actions} ${styles.spread}`}>
-                {/* On the last stop this moves to the main button, so it is not offered twice. */}
-                {!last && (
-                  <button type="button" className={styles.secondary} onClick={() => setView("map")}>
+                <div className={styles.actions}>
+                  <button type="button" className={styles.path} onClick={() => setView("map")}>
                     Show the path
                   </button>
-                )}
-                <div className={`${styles.actions} ${styles.steps}`}>
-                  <button
-                    type="button"
-                    className={styles.secondary}
-                    disabled={step === 0}
-                    onClick={() => setStep((s) => Math.max(0, s - 1))}
-                  >
-                    Back
-                  </button>
-                  {last ? (
-                    <button type="button" className={styles.primary} onClick={() => setView("map")}>
-                      Show the path
-                    </button>
-                  ) : (
-                    <button type="button" className={styles.primary} onClick={() => setStep((s) => s + 1)}>
-                      Next: {STATIONS[question.steps[step + 1]].name}
-                    </button>
-                  )}
                 </div>
+                {/* Shown on touch screens only. It keeps its space on the last stop, so nothing jumps. */}
+                <p aria-hidden="true" className={styles.hint} data-last={last}>
+                  Swipe to next step
+                </p>
               </div>
             </section>
           )}
