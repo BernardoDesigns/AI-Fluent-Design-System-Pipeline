@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type PointerEvent as SwipeEvent } from "react";
 
 import styles from "./map.module.css";
 import {
@@ -12,6 +12,11 @@ type View = "walk" | "map";
 
 /** Width of a station's tooltip on the map, in px. */
 const TIP_W = 280;
+
+/** How far a swipe must travel to change stops, in px. A quick flick needs less. */
+const SWIPE_PX = 60;
+const FLICK_PX = 20;
+const FLICK_SPEED = 0.4; // px per ms
 
 // Bernardo's font set (Dec 25 2026): Anton for big display type, Archivo for
 // body text, JetBrains Mono for labels and small text.
@@ -144,7 +149,72 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
   const lit = new Set<StationId>([...question.steps, ...(question.passes ?? [])]);
   const litEdges = new Set<EdgeId>(question.edges);
 
+  // Swiping the stop sideways on a touch screen. The card follows the finger,
+  // so it is moved directly instead of through a render per pixel. A mouse is
+  // left alone, so the text can still be selected.
+  const card = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ pointer: number; x: number; at: number } | null>(null);
+  const leaving = useRef<Animation | null>(null);
+
+  // The pull gets heavy where there is no stop on that side.
+  function pulled(dx: number) {
+    return (dx > 0 && step === 0) || (dx < 0 && last) ? dx / 4 : dx;
+  }
+
+  function startSwipe(e: SwipeEvent) {
+    if (e.pointerType === "mouse" || !e.isPrimary || leaving.current) return;
+    card.current?.getAnimations().forEach((a) => a.cancel());
+    swipe.current = { pointer: e.pointerId, x: e.clientX, at: e.timeStamp };
+  }
+
+  function moveSwipe(e: SwipeEvent) {
+    if (swipe.current?.pointer !== e.pointerId || !card.current) return;
+    card.current.style.transform = `translateX(${pulled(e.clientX - swipe.current.x)}px)`;
+  }
+
+  // `done` is false when the browser takes the touch over, such as to scroll the page.
+  function endSwipe(e: SwipeEvent, done: boolean) {
+    const from = swipe.current;
+    const el = card.current;
+    if (from?.pointer !== e.pointerId || !el) return;
+    swipe.current = null;
+    const dx = e.clientX - from.x;
+    const speed = Math.abs(dx) / Math.max(1, e.timeStamp - from.at);
+    const far = Math.abs(dx) > SWIPE_PX || (Math.abs(dx) > FLICK_PX && speed > FLICK_SPEED);
+    const next = step + (dx < 0 ? 1 : -1);
+    const held = el.style.transform || "none";
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.style.transform = "";
+
+    if (!done || !far || next < 0 || next >= question.steps.length) {
+      if (!still) el.animate([{ transform: held }, { transform: "none" }], { duration: 200, easing: "ease-out" });
+      return;
+    }
+    if (still) {
+      setStep(next);
+      return;
+    }
+    const side = dx < 0 ? -1 : 1;
+    const out = el.animate(
+      [{ transform: held }, { transform: `translateX(${side * 50}%)`, opacity: 0 }],
+      { duration: 120, easing: "ease-in", fill: "forwards" },
+    );
+    leaving.current = out;
+    out.onfinish = () => {
+      leaving.current = null;
+      out.cancel();
+      setStep(next);
+      el.animate(
+        [{ transform: `translateX(${side * -25}%)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 200, easing: "ease-out" },
+      );
+    };
+  }
+
   function pick(index: number) {
+    // A new question wins over a swipe that is still finishing.
+    leaving.current?.cancel();
+    leaving.current = null;
     setPicked(index);
     setView("walk");
     setStep(0);
@@ -219,21 +289,31 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                   </li>
                 ))}
               </ol>
-              <div className={styles.station} aria-live="polite">
-                <h3 className={styles.stationName}>
-                  <span
-                    aria-hidden="true"
-                    className={styles.dot}
-                    style={{ background: station.color }}
-                  />
-                  {station.name}
-                </h3>
-                <p className={styles.role}>{station.role}</p>
-                <p className={styles.body}>{words.body}</p>
-              </div>
-              <div className={styles.hand}>
-                <h3 className={styles.eyebrow}>Your hand on it</h3>
-                <p>{words.you}</p>
+              <div
+                className={styles.swipe}
+                onPointerDown={startSwipe}
+                onPointerMove={moveSwipe}
+                onPointerUp={(e) => endSwipe(e, true)}
+                onPointerCancel={(e) => endSwipe(e, false)}
+              >
+                <div ref={card} className={styles.card}>
+                  <div className={styles.station} aria-live="polite">
+                    <h3 className={styles.stationName}>
+                      <span
+                        aria-hidden="true"
+                        className={styles.dot}
+                        style={{ background: station.color }}
+                      />
+                      {station.name}
+                    </h3>
+                    <p className={styles.role}>{station.role}</p>
+                    <p className={styles.body}>{words.body}</p>
+                  </div>
+                  <div className={styles.hand}>
+                    <h3 className={styles.eyebrow}>Your hand on it</h3>
+                    <p>{words.you}</p>
+                  </div>
+                </div>
               </div>
               <div className={`${styles.actions} ${styles.spread}`}>
                 {/* On the last stop this moves to the main button, so it is not offered twice. */}

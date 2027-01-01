@@ -242,6 +242,19 @@ body:has(.page) {
   background: var(--done);
 }
 
+/* The part of a stop that swipes sideways. Up and down stays with the page, and
+   the card is clipped here so it never widens the page as it moves. */
+.swipe {
+  touch-action: pan-y pinch-zoom;
+  overflow-x: clip;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .station {
   display: flex;
   flex-direction: column;
