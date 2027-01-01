@@ -155,6 +155,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
   const card = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ pointer: number; x: number; at: number } | null>(null);
   const leaving = useRef<Animation | null>(null);
+  const walkPanel = useRef<HTMLElement>(null);
 
   // The pull gets heavy where there is no stop on that side.
   function pulled(dx: number) {
@@ -218,6 +219,11 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
     setPicked(index);
     setView("walk");
     setStep(0);
+    // On a narrow screen the walk-through sits under the questions, out of sight, so go to it.
+    if (window.matchMedia("(max-width: 999px)").matches) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      walkPanel.current?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    }
   }
 
   // From the map, return to the stop the visitor left. A finished walk starts over.
@@ -267,7 +273,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
           )}
 
           {view === "walk" && (
-            <section className={styles.panel} aria-label="Walk-through">
+            <section ref={walkPanel} className={styles.panel} aria-label="Walk-through">
               <div className={styles.walkHead}>
                 <h2 className={styles.eyebrow}>
                   Stop {step + 1} of {question.steps.length}
