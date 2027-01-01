@@ -357,7 +357,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
           )}
         </main>
 
-        {!embed && <p className={styles.footer}>© 2026 Bellwether Designs. All rights reserved.</p>}
+        {!embed && <p className={styles.footer}>© 2026 Bernardo Designs. All rights reserved.</p>}
       </div>
     </div>
   );
