@@ -62,10 +62,10 @@ export const STATIONS: Record<StationId, Station> = {
     col: 2, row: 2,
   },
   pr: {
-    color: "#facc15", name: "Pull Request", role: "Opened by /sync as a draft",
+    color: "#facc15", name: "Pull Request", role: "Draft. Assigned to you",
     body: "The paperwork is filled in and the request is assigned to you. It is marked ready once every check is green.",
     you: "You review it when it turns ready.",
-    tip: "Paperwork filled in, assigned to you. Marked ready only once every check is green.",
+    tip: "Tokens, new components and rule changes all come through here. Ready only once every check is green.",
     col: 3, row: 2,
   },
   gate: {
@@ -94,14 +94,14 @@ export const STATIONS: Record<StationId, Station> = {
     color: "#38bdf8", name: "guidelines/", role: "The rule book",
     body: "Rules written as orders, with one owner per fact. Lessons from releases land here.",
     you: "You own what becomes a rule.",
-    tip: "Rules written as orders, one owner per fact. Component tokens only on demand.",
+    tip: "Rules written as orders, one owner per fact. Component tokens only on demand. A rule changes through a pull request.",
     col: 2, row: 3,
   },
   story: {
     color: "#ec4899", name: "Storybook", role: "Component library",
     body: "Every variant and state lives here, with a light and dark switch. Its screenshots feed the comparison.",
     you: "Nothing here. It serves what exists.",
-    tip: "Every variant and state, now with a light/dark switch. Serves a components manifest to Claude Code over MCP.",
+    tip: "Every variant and state, with a light/dark switch. A new component arrives as a story for every state. Serves a components manifest to Claude Code over MCP.",
     col: 3, row: 3,
   },
   diff: {
@@ -167,21 +167,46 @@ export const QUESTIONS: Question[] = [
   {
     label: "I changed a color in Figma. What happens next?",
     steps: ["figma", "mcp", "code", "map", "pr", "gate", "demo"],
-    edges: ["figma-mcp", "mcp-code", "code-map", "code-pr", "pr-gate", "gate-demo"],
+    // Storybook loads the same token CSS as the demo page, so it changes too.
+    passes: ["story"],
+    edges: ["figma-mcp", "mcp-code", "code-map", "code-pr", "pr-story", "pr-gate", "gate-demo"],
+    overrides: {
+      pr: {
+        body: "/sync opens it with the paperwork filled in. Storybook picks up the new color from the same change, so every story shows it.",
+        you: "You review it when it turns ready.",
+      },
+    },
   },
   {
     label: "Someone built a component in v0. How does it get in?",
-    steps: ["outside", "customs", "figma", "pr", "gate"],
-    passes: ["mcp", "code", "map"],
-    edges: ["outside-customs", "customs-figma", "figma-mcp", "mcp-code", "code-map", "code-pr", "pr-gate"],
+    // The order in guidelines/governance/bringing-work-in.md: the stories are
+    // written with the component, before the pull request opens.
+    steps: ["outside", "customs", "figma", "code", "story", "pr", "gate"],
+    passes: ["mcp", "map"],
+    edges: [
+      "outside-customs", "customs-figma", "figma-mcp", "mcp-code", "code-map",
+      "story-code", "pr-story", "code-pr", "pr-gate",
+    ],
     overrides: {
       figma: {
         body: "It lands in a scratch file first, never straight in the live library.",
         you: "You check the scratch file before it goes further.",
       },
+      code: {
+        body: "It rebuilds the component with the approved tokens and the system's own prop names, then writes a story for every state.",
+        you: "Nothing here. It works from the swaps you approved.",
+      },
+      story: {
+        body: "The new component gets its own stories, one for every state. Once it is merged, Claude Code can find it here and reuse it.",
+        you: "You compare the stories with the Figma version, side by side.",
+      },
       pr: {
         body: "From here it rides the same line as any token change: paperwork filled in, checks run, assigned to you.",
         you: "You review it when it turns ready.",
+      },
+      gate: {
+        body: "Storybook has to build, and every other check has to pass. Then the component and its stories join the library together.",
+        you: "You merge. Nobody else holds the key.",
       },
     },
   },
@@ -197,7 +222,21 @@ export const QUESTIONS: Question[] = [
   },
   {
     label: "Where do the rules live, and how do they change?",
-    steps: ["diff", "evals", "rules", "code"],
-    edges: ["diff-evals", "evals-rules", "rules-code"],
+    steps: ["diff", "evals", "rules", "code", "pr", "gate"],
+    edges: ["diff-evals", "evals-rules", "rules-code", "code-pr", "pr-gate"],
+    overrides: {
+      code: {
+        body: "It reads the rules before it builds anything. When a rule needs to change, it writes the new wording on a branch.",
+        you: "You say what the rule should be.",
+      },
+      pr: {
+        body: "A rule changes the same way code does: as a pull request, with the paperwork filled in.",
+        you: "You read the new wording before it counts.",
+      },
+      gate: {
+        body: "The same checks run as for any other change. Once merged, the new rule is what Claude Code reads next time.",
+        you: "You merge. Nobody else holds the key.",
+      },
+    },
   },
 ];
