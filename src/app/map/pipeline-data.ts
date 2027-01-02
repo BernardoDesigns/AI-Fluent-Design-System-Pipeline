@@ -160,7 +160,7 @@ export type Question = {
   passes?: StationId[];
   edges: EdgeId[];
   /** Words for a stop that differ from the station's own on this path. */
-  overrides?: Partial<Record<StationId, { body: string; you: string }>>;
+  overrides?: Partial<Record<StationId, { role?: string; body: string; you: string }>>;
 };
 
 export const QUESTIONS: Question[] = [
@@ -201,6 +201,7 @@ export const QUESTIONS: Question[] = [
         you: "You compare the stories with the Figma version, side by side.",
       },
       pr: {
+        role: "Opened as a draft",
         body: "From here it rides the same line as any token change: paperwork filled in, checks run, assigned to you.",
         you: "You review it when it turns ready.",
       },
@@ -222,7 +223,22 @@ export const QUESTIONS: Question[] = [
   },
   {
     label: "Where do the rules live, and how do they change?",
-    steps: ["diff", "evals", "rules", "code"],
-    edges: ["diff-evals", "evals-rules", "rules-code"],
+    steps: ["diff", "evals", "rules", "code", "pr", "gate"],
+    edges: ["diff-evals", "evals-rules", "rules-code", "code-pr", "pr-gate"],
+    overrides: {
+      code: {
+        body: "It reads the rules before it builds anything. When a rule needs to change, it writes the new wording on a branch.",
+        you: "You say what the rule should be.",
+      },
+      pr: {
+        role: "Opened as a draft",
+        body: "A rule changes the same way code does: as a pull request, with the paperwork filled in.",
+        you: "You read the new wording before it counts.",
+      },
+      gate: {
+        body: "The same checks run as for any other change. Once merged, the new rule is what Claude Code reads next time.",
+        you: "You merge. Nobody else holds the key.",
+      },
+    },
   },
 ];
