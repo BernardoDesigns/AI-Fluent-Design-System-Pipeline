@@ -35,7 +35,7 @@ The token guard check is what makes "`/sync` only" true: it fails any other pull
 
 Something made in Claude, v0, Figma Make or Cursor goes through the customs desk. First question: do we already have it? If so, use ours. If not, there are two lanes.
 
-- **Lane 1, clean up.** Raw values are swapped for existing tokens, by role, once Bernardo approves the mapping. It is built in a scratch file, then rides the main line as a pull request. Run three times; Star Rating is the first coded component to ship this way.
+- **Lane 1, clean up.** Raw values are swapped for existing tokens, by role, once Bernardo approves the mapping. It is built in a scratch file, then in code with a Storybook story for every state, and rides the main line as a pull request. Run three times; Star Rating is the first coded component to ship this way.
 - **Lane 2, brand new component.** For parts that need a token the system does not have. Written down, not run yet.
 
 Steps and permissions: [bringing-work-in.md](../guidelines/governance/bringing-work-in.md).

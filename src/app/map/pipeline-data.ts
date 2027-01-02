@@ -167,21 +167,46 @@ export const QUESTIONS: Question[] = [
   {
     label: "I changed a color in Figma. What happens next?",
     steps: ["figma", "mcp", "code", "map", "pr", "gate", "demo"],
-    edges: ["figma-mcp", "mcp-code", "code-map", "code-pr", "pr-gate", "gate-demo"],
+    // Storybook loads the same token CSS as the demo page, so it changes too.
+    passes: ["story"],
+    edges: ["figma-mcp", "mcp-code", "code-map", "code-pr", "pr-story", "pr-gate", "gate-demo"],
+    overrides: {
+      pr: {
+        body: "The paperwork is filled in and the request is assigned to you. Storybook picks up the new color from the same change, so every story shows it.",
+        you: "You review it when it turns ready.",
+      },
+    },
   },
   {
     label: "Someone built a component in v0. How does it get in?",
-    steps: ["outside", "customs", "figma", "pr", "gate"],
-    passes: ["mcp", "code", "map"],
-    edges: ["outside-customs", "customs-figma", "figma-mcp", "mcp-code", "code-map", "code-pr", "pr-gate"],
+    // The order in guidelines/governance/bringing-work-in.md: the stories are
+    // written with the component, before the pull request opens.
+    steps: ["outside", "customs", "figma", "code", "story", "pr", "gate"],
+    passes: ["mcp", "map"],
+    edges: [
+      "outside-customs", "customs-figma", "figma-mcp", "mcp-code", "code-map",
+      "story-code", "pr-story", "code-pr", "pr-gate",
+    ],
     overrides: {
       figma: {
         body: "It lands in a scratch file first, never straight in the live library.",
         you: "You check the scratch file before it goes further.",
       },
+      code: {
+        body: "It rebuilds the component with the approved tokens and the system's own prop names, then writes a story for every state.",
+        you: "Nothing here. It works from the swaps you approved.",
+      },
+      story: {
+        body: "The new component gets its own stories, one for every state. Once it is merged, Claude Code can find it here and reuse it.",
+        you: "You compare the stories with the Figma version, side by side.",
+      },
       pr: {
         body: "From here it rides the same line as any token change: paperwork filled in, checks run, assigned to you.",
         you: "You review it when it turns ready.",
+      },
+      gate: {
+        body: "Storybook has to build, and every other check has to pass. Then the component and its stories join the library together.",
+        you: "You merge. Nobody else holds the key.",
       },
     },
   },
