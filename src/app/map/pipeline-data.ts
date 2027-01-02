@@ -62,10 +62,10 @@ export const STATIONS: Record<StationId, Station> = {
     col: 2, row: 2,
   },
   pr: {
-    color: "#facc15", name: "Pull Request", role: "Opened by /sync as a draft",
+    color: "#facc15", name: "Pull Request", role: "Draft. Assigned to you",
     body: "The paperwork is filled in and the request is assigned to you. It is marked ready once every check is green.",
     you: "You review it when it turns ready.",
-    tip: "Paperwork filled in, assigned to you. Marked ready only once every check is green.",
+    tip: "Tokens, new components and rule changes all come through here. Ready only once every check is green.",
     col: 3, row: 2,
   },
   gate: {
@@ -94,14 +94,14 @@ export const STATIONS: Record<StationId, Station> = {
     color: "#38bdf8", name: "guidelines/", role: "The rule book",
     body: "Rules written as orders, with one owner per fact. Lessons from releases land here.",
     you: "You own what becomes a rule.",
-    tip: "Rules written as orders, one owner per fact. Component tokens only on demand.",
+    tip: "Rules written as orders, one owner per fact. Component tokens only on demand. A rule changes through a pull request.",
     col: 2, row: 3,
   },
   story: {
     color: "#ec4899", name: "Storybook", role: "Component library",
     body: "Every variant and state lives here, with a light and dark switch. Its screenshots feed the comparison.",
     you: "Nothing here. It serves what exists.",
-    tip: "Every variant and state, now with a light/dark switch. Serves a components manifest to Claude Code over MCP.",
+    tip: "Every variant and state, with a light/dark switch. A new component arrives as a story for every state. Serves a components manifest to Claude Code over MCP.",
     col: 3, row: 3,
   },
   diff: {
@@ -160,7 +160,7 @@ export type Question = {
   passes?: StationId[];
   edges: EdgeId[];
   /** Words for a stop that differ from the station's own on this path. */
-  overrides?: Partial<Record<StationId, { role?: string; body: string; you: string }>>;
+  overrides?: Partial<Record<StationId, { body: string; you: string }>>;
 };
 
 export const QUESTIONS: Question[] = [
@@ -172,7 +172,7 @@ export const QUESTIONS: Question[] = [
     edges: ["figma-mcp", "mcp-code", "code-map", "code-pr", "pr-story", "pr-gate", "gate-demo"],
     overrides: {
       pr: {
-        body: "The paperwork is filled in and the request is assigned to you. Storybook picks up the new color from the same change, so every story shows it.",
+        body: "/sync opens it with the paperwork filled in. Storybook picks up the new color from the same change, so every story shows it.",
         you: "You review it when it turns ready.",
       },
     },
@@ -201,7 +201,6 @@ export const QUESTIONS: Question[] = [
         you: "You compare the stories with the Figma version, side by side.",
       },
       pr: {
-        role: "Opened as a draft",
         body: "From here it rides the same line as any token change: paperwork filled in, checks run, assigned to you.",
         you: "You review it when it turns ready.",
       },
@@ -231,7 +230,6 @@ export const QUESTIONS: Question[] = [
         you: "You say what the rule should be.",
       },
       pr: {
-        role: "Opened as a draft",
         body: "A rule changes the same way code does: as a pull request, with the paperwork filled in.",
         you: "You read the new wording before it counts.",
       },

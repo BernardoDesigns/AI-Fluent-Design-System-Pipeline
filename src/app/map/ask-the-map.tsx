@@ -152,7 +152,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
   const question = QUESTIONS[picked];
   const stationId = question.steps[step];
   const station = STATIONS[stationId];
-  const words = { ...station, ...question.overrides?.[stationId] };
+  const words = question.overrides?.[stationId] ?? station;
   const last = step === question.steps.length - 1;
   const lit = new Set<StationId>([...question.steps, ...(question.passes ?? [])]);
   const litEdges = new Set<EdgeId>(question.edges);
@@ -343,7 +343,7 @@ export function AskTheMap({ embed = false }: { embed?: boolean }) {
                         />
                         {station.name}
                       </h3>
-                      <p className={styles.role}>{words.role}</p>
+                      <p className={styles.role}>{station.role}</p>
                       <p className={styles.body}>{words.body}</p>
                     </div>
                     <div className={styles.hand}>
